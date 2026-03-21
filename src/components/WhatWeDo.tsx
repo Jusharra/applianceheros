@@ -1,0 +1,133 @@
+import { Clock, ShieldCheck, Award, ThumbsUp, Wrench, MapPin } from 'lucide-react'
+
+const features = [
+  {
+    icon: Clock,
+    color: 'text-orange-500',
+    bg: 'bg-orange-50',
+    title: 'Same-Day Service',
+    description:
+      'Life doesn\'t wait — neither do we. Call before noon and we\'ll have a technician at your door today.',
+  },
+  {
+    icon: ShieldCheck,
+    color: 'text-brand-blue',
+    bg: 'bg-blue-50',
+    title: 'Licensed & Insured',
+    description:
+      'Every technician is fully licensed, background-checked, and insured. Your home and family are in safe hands.',
+  },
+  {
+    icon: Award,
+    color: 'text-orange-500',
+    bg: 'bg-orange-50',
+    title: '90-Day Warranty',
+    description:
+      'We stand behind every repair with a 90-day parts and labor warranty. If it breaks again, we fix it free.',
+  },
+  {
+    icon: ThumbsUp,
+    color: 'text-brand-blue',
+    bg: 'bg-blue-50',
+    title: 'Upfront Pricing',
+    description:
+      'No hidden fees. No surprise charges. You\'ll know exactly what your repair costs before we start any work.',
+  },
+  {
+    icon: Wrench,
+    color: 'text-orange-500',
+    bg: 'bg-orange-50',
+    title: 'All Major Brands',
+    description:
+      'We repair Samsung, LG, GE, Whirlpool, Maytag, Bosch, KitchenAid and virtually every brand on the market.',
+  },
+  {
+    icon: MapPin,
+    color: 'text-brand-blue',
+    bg: 'bg-blue-50',
+    title: 'Local & Trusted',
+    description:
+      'We\'re your neighbors — locally owned and operated in the Central Valley for over 20 years.',
+  },
+]
+
+export default function WhatWeDo() {
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <section id="about" className="py-20 md:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="inline-block text-orange-500 font-semibold text-sm uppercase tracking-wider mb-3">
+            Why Choose Us
+          </span>
+          <h2 className="section-heading">
+            The Central Valley's Most Trusted
+            <br />
+            <span className="text-orange-500">Appliance Repair Team</span>
+          </h2>
+          <p className="section-subheading">
+            We've built our reputation one repair at a time. Here's what sets us apart from the competition.
+          </p>
+        </div>
+
+        {/* Feature grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          {features.map(({ icon: Icon, color, bg, title, description }) => (
+            <div
+              key={title}
+              className="group card hover:border-orange-200 border border-transparent flex flex-col gap-4"
+            >
+              <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
+                <Icon className={`w-6 h-6 ${color}`} />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-lg mb-2">{title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA Banner — split layout */}
+        <div
+          className="rounded-2xl overflow-hidden"
+          style={{ background: 'linear-gradient(135deg, #1B3A6B 0%, #2452A0 100%)' }}
+        >
+          <div className="grid md:grid-cols-2">
+            <div className="p-8 md:p-10 flex flex-col justify-center">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                Ready to Get Your Appliance Fixed?
+              </h3>
+              <p className="text-slate-300 mb-6">
+                Don't let a broken appliance disrupt your day. Our technicians are standing by and ready to help.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  onClick={() => scrollTo('#booking')}
+                  className="btn-primary text-base"
+                >
+                  Schedule a Repair
+                </button>
+                <a href="tel:+16617247085" className="btn-outline-white text-base">
+                  Call (661) 724-7085
+                </a>
+              </div>
+            </div>
+            <div className="relative hidden md:block min-h-[260px]">
+              <img
+                src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80"
+                alt="Appliance repair technician at work"
+                className="absolute inset-0 w-full h-full object-cover opacity-70"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1B3A6B] to-transparent" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
