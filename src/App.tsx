@@ -1,3 +1,5 @@
+import { Routes, Route } from 'react-router-dom'
+import { Toaster } from 'sonner'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import WhatWeDo from './components/WhatWeDo'
@@ -6,12 +8,11 @@ import QuoteCalculator from './components/QuoteCalculator'
 import ServiceBooking from './components/ServiceBooking'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { Toaster } from 'sonner'
+import ServicePage from './pages/ServicePage'
 
-export default function App() {
+function HomePage() {
   return (
     <div className="font-sans antialiased">
-      <Toaster position="top-center" richColors />
       <Navbar />
       <main>
         <Hero />
@@ -23,5 +24,17 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <Toaster position="top-center" richColors />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+      </Routes>
+    </>
   )
 }

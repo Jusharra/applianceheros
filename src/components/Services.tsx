@@ -1,62 +1,17 @@
-import { Calendar, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const services = [
-  {
-    emoji: '🧊',
-    name: 'Refrigerator Repair',
-    description: 'Not cooling, leaking, making noise, or ice maker issues — we diagnose and fix fast.',
-    issues: ['Not cooling', 'Leaking water', 'Noisy compressor', 'Ice maker broken'],
-    startingAt: 145,
-  },
-  {
-    emoji: '🫧',
-    name: 'Washer Repair',
-    description: 'Washer not spinning, leaking, or failing to drain? We\'ll get your laundry moving again.',
-    issues: ['Not spinning', 'Leaking', 'Won\'t drain', 'Error codes'],
-    startingAt: 125,
-  },
-  {
-    emoji: '💨',
-    name: 'Dryer Repair',
-    description: 'Dryer not heating, taking too long, or making strange noises — we fix all types.',
-    issues: ['Not heating', 'Takes too long', 'Not tumbling', 'Excessive noise'],
-    startingAt: 115,
-  },
-  {
-    emoji: '🍽️',
-    name: 'Dishwasher Repair',
-    description: 'Dishes still dirty, water not draining, or door won\'t latch? We handle it all.',
-    issues: ['Not cleaning', 'Won\'t drain', 'Leaking door', 'Won\'t start'],
-    startingAt: 120,
-  },
-  {
-    emoji: '🔥',
-    name: 'Oven & Range Repair',
-    description: 'Oven not heating, burner not igniting, or temperature issues — get back to cooking.',
-    issues: ['Not heating', 'Burner won\'t ignite', 'Door not sealing', 'Inaccurate temp'],
-    startingAt: 135,
-  },
-  {
-    emoji: '🌡️',
-    name: 'Microwave Repair',
-    description: 'Not heating food, sparking, turntable issues — fast microwave diagnostics and repair.',
-    issues: ['Not heating', 'Sparking inside', 'Display issues', 'Door problems'],
-    startingAt: 95,
-  },
-  {
-    emoji: '❄️',
-    name: 'Freezer Repair',
-    description: 'Chest or upright freezer not freezing, frost buildup, or leaking — we\'ve got you covered.',
-    issues: ['Not freezing', 'Frost buildup', 'Leaking', 'Compressor issues'],
-    startingAt: 140,
-  },
-  {
-    emoji: '🧊',
-    name: 'Ice Maker Repair',
-    description: 'Built-in or standalone ice maker not producing ice or dispensing? Quick repair service.',
-    issues: ['No ice production', 'Slow ice', 'Won\'t dispense', 'Leaking'],
-    startingAt: 130,
-  },
+  { slug: 'refrigerator-repair', emoji: '🧊', name: 'Refrigerator Repair', description: 'Not cooling, leaking, making noise, or ice maker issues — we diagnose and fix fast.', issues: ['Not cooling', 'Leaking water', 'Noisy compressor', 'Ice maker broken'], startingAt: 145 },
+  { slug: 'washer-repair', emoji: '🫧', name: 'Washer Repair', description: 'Washer not spinning, leaking, or failing to drain? We\'ll get your laundry moving again.', issues: ['Not spinning', 'Leaking', 'Won\'t drain', 'Error codes'], startingAt: 125 },
+  { slug: 'dryer-repair', emoji: '💨', name: 'Dryer Repair', description: 'Dryer not heating, taking too long, or making strange noises — we fix all types.', issues: ['Not heating', 'Takes too long', 'Not tumbling', 'Excessive noise'], startingAt: 115 },
+  { slug: 'dishwasher-repair', emoji: '🍽️', name: 'Dishwasher Repair', description: 'Dishes still dirty, water not draining, or door won\'t latch? We handle it all.', issues: ['Not cleaning', 'Won\'t drain', 'Leaking door', 'Won\'t start'], startingAt: 120 },
+  { slug: 'oven-range-repair', emoji: '🔥', name: 'Oven & Range Repair', description: 'Oven not heating, burner not igniting, or temperature issues — get back to cooking.', issues: ['Not heating', 'Burner won\'t ignite', 'Door not sealing', 'Inaccurate temp'], startingAt: 135 },
+  { slug: 'stove-cooktop-repair', emoji: '🍳', name: 'Stove & Cooktop Repair', description: 'Gas or electric cooktop not heating? Burner won\'t light? We fix all types.', issues: ['Burner won\'t ignite', 'Not heating', 'Clicking constantly', 'Cracked cooktop'], startingAt: 125 },
+  { slug: 'microwave-repair', emoji: '🌡️', name: 'Microwave Repair', description: 'Not heating food, sparking, turntable issues — fast microwave diagnostics and repair.', issues: ['Not heating', 'Sparking inside', 'Display issues', 'Door problems'], startingAt: 95 },
+  { slug: 'freezer-repair', emoji: '❄️', name: 'Freezer Repair', description: 'Chest or upright freezer not freezing, frost buildup, or leaking — we\'ve got you covered.', issues: ['Not freezing', 'Frost buildup', 'Leaking', 'Compressor issues'], startingAt: 140 },
+  { slug: 'ice-maker-repair', emoji: '🧊', name: 'Ice Maker Repair', description: 'Built-in or standalone ice maker not producing ice or dispensing? Quick repair service.', issues: ['No ice production', 'Slow ice', 'Won\'t dispense', 'Leaking'], startingAt: 130 },
+  { slug: 'appliance-installation', emoji: '🔧', name: 'Appliance Installation', description: 'New appliance? We install refrigerators, washers, dryers, dishwashers & more — safely.', issues: ['New appliance hookup', 'Old appliance removal', 'Gas line connection', 'Water line hookup'], startingAt: 95 },
 ]
 
 export default function Services() {
@@ -110,19 +65,18 @@ export default function Services() {
               </div>
 
               {/* Footer */}
-              <div className="px-4 pb-4">
-                <div className="flex items-center justify-between mb-3">
+              <div className="px-4 pb-4 flex flex-col gap-2">
+                <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-400 font-medium">Starting at</span>
                   <span className="text-lg font-black text-brand-blue">${service.startingAt}</span>
                 </div>
-                <button
-                  onClick={() => scrollTo('#booking')}
+                <Link
+                  to={`/services/${service.slug}`}
                   className="w-full flex items-center justify-center gap-1.5 bg-brand-blue hover:bg-brand-blue-light text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition-all duration-200 group-hover:bg-orange-500"
                 >
-                  <Calendar className="w-3.5 h-3.5" />
-                  Schedule Repair
-                  <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -ml-1 group-hover:ml-0 transition-all duration-200" />
-                </button>
+                  Learn More
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           ))}
