@@ -6,7 +6,7 @@ import { calcEstimate } from '@/lib/pricing'
 
 const applianceOptions = [
   'Refrigerator', 'Washer', 'Dryer', 'Dishwasher', 'Oven / Range',
-  'Microwave', 'Freezer', 'Ice Maker', 'Garbage Disposal', 'Other',
+  'Microwave', 'Freezer', 'Ice Maker', 'Water Heater', 'Garbage Disposal', 'Other',
 ]
 
 const timeOptions = [
@@ -310,11 +310,12 @@ export default function ServiceBooking() {
                   Service Type *
                 </h3>
                 <p className="text-slate-500 text-xs mb-4">What kind of service do you need?</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
                     { value: 'Appliance Repair', emoji: '🔧', desc: 'Fix a broken or malfunctioning appliance' },
                     { value: 'Appliance Diagnostic', emoji: '🔍', desc: 'Not sure what\'s wrong? We\'ll figure it out' },
                     { value: 'Urgent / Emergency Repair', emoji: '⚡', desc: 'Appliance failure that can\'t wait' },
+                    { value: 'Maintenance / Tune-Up', emoji: '💧', desc: 'Water heater maintenance — residential & commercial' },
                   ].map((opt) => (
                     <button
                       type="button"
@@ -335,23 +336,15 @@ export default function ServiceBooking() {
                   ))}
                 </div>
                 {/* Coming soon */}
-                <div className="grid grid-cols-2 gap-3 mt-3">
-                  {[
-                    { value: 'Installation', emoji: '📦', desc: 'New appliance setup' },
-                    { value: 'Maintenance / Tune-Up', emoji: '🔄', desc: 'Keep your appliance running right' },
-                  ].map((opt) => (
-                    <div
-                      key={opt.value}
-                      className="relative p-4 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 cursor-not-allowed"
-                    >
-                      <span className="absolute top-2 right-2 bg-slate-300 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
-                        Coming Soon
-                      </span>
-                      <div className="text-2xl mb-1">{opt.emoji}</div>
-                      <div className="font-bold text-sm text-slate-500">{opt.value}</div>
-                      <div className="text-slate-400 text-xs mt-0.5 leading-snug">{opt.desc}</div>
-                    </div>
-                  ))}
+                <div className="mt-3">
+                  <div className="relative p-4 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 cursor-not-allowed">
+                    <span className="absolute top-2 right-2 bg-slate-300 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                      Coming Soon
+                    </span>
+                    <div className="text-2xl mb-1">📦</div>
+                    <div className="font-bold text-sm text-slate-500">Installation</div>
+                    <div className="text-slate-400 text-xs mt-0.5 leading-snug">New appliance setup</div>
+                  </div>
                 </div>
                 {errors.serviceType && <p className="text-red-500 text-xs mt-2">{errors.serviceType}</p>}
               </div>
