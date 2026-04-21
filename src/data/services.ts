@@ -1,3 +1,11 @@
+export interface PricingTier {
+  label: string
+  price: string
+  unit: string
+  description: string
+  highlight?: boolean
+}
+
 export interface ServiceData {
   slug: string
   name: string
@@ -6,6 +14,9 @@ export interface ServiceData {
   metaTitle: string
   metaDescription: string
   startingAt: number
+  signatureService?: boolean
+  pricingTiers?: PricingTier[]
+  trialOffer?: string
   commonIssues: string[]
   problem: {
     heading: string
@@ -433,6 +444,87 @@ export const services: ServiceData[] = [
         'Water line hookup for refrigerators, dishwashers, and washing machines',
         'Leveling, testing, and full operational check before we leave',
         'Documentation available for warranty and insurance purposes',
+      ],
+    },
+  },
+  {
+    slug: 'water-heater-maintenance',
+    name: 'Water Heater Maintenance',
+    tagline: 'Extend the life of your water heater — residential & commercial programs available.',
+    photo: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80',
+    metaTitle: 'Water Heater Maintenance in Fresno & Central Valley | Central Valley Appliance Hero\'s',
+    metaDescription: 'Professional water heater maintenance for homeowners, property managers & commercial properties in Fresno & the Central Valley. Residential $120 flat. Call (661) 724-7085.',
+    startingAt: 89,
+    signatureService: true,
+    trialOffer: 'Not sure if our maintenance program is right for your properties? Let us service 1 to 5 units at no obligation — see the results firsthand before committing to a full program.',
+    pricingTiers: [
+      {
+        label: 'Residential Homeowner',
+        price: '$120',
+        unit: 'flat rate',
+        description: 'Complete water heater maintenance for your home. One visit, one price — no surprises.',
+      },
+      {
+        label: 'Property Management',
+        price: '$89',
+        unit: 'per unit',
+        description: 'Per-unit pricing for residential rental properties. Ideal for landlords managing multiple units.',
+        highlight: true,
+      },
+      {
+        label: 'Commercial',
+        price: '$175',
+        unit: 'per unit',
+        description: 'Commercial-grade water heater maintenance for businesses, offices, and mixed-use properties.',
+      },
+      {
+        label: 'Annual Contract',
+        price: '$79',
+        unit: 'per unit / year',
+        description: 'Best value for property managers. Lock in our lowest rate with an annual maintenance agreement.',
+        highlight: true,
+      },
+    ],
+    commonIssues: [
+      'Sediment buildup reducing efficiency',
+      'Anode rod corrosion shortening heater life',
+      'Pressure relief valve wear',
+      'Thermostat drift causing energy waste',
+      'Pilot light or igniter issues',
+      'Mineral scale in high-TDS water areas',
+    ],
+    problem: {
+      heading: 'An Unmaintained Water Heater Costs You More Every Month',
+      body: 'Most homeowners and property managers don\'t think about their water heaters until they fail — and by then, the damage is done. Sediment buildup, corroded anode rods, and worn pressure valves don\'t just shorten the life of a unit; they drive up energy bills and increase the risk of leaks or complete failure. In the Central Valley\'s hard water conditions, water heaters degrade faster than average.',
+      points: [
+        'Sediment buildup can reduce water heater efficiency by 25–50%, driving up gas or electricity costs',
+        'A corroded anode rod is the #1 cause of premature tank failure — replacement is a fraction of the cost of a new unit',
+        'For property managers, one emergency water heater failure and tenant claim can cost thousands',
+        'Hard water in the Central Valley accelerates scale buildup — making routine maintenance essential',
+      ],
+    },
+    whoItsFor: {
+      heading: 'Who This Service Is For',
+      body: 'Our water heater maintenance program is built for homeowners who want to protect their investment, and property managers who need a scalable, cost-effective solution across multiple units.',
+      audience: [
+        'Homeowners in Fresno, Clovis, Visalia & surrounding cities',
+        'Residential property managers and landlords with multiple units',
+        'Commercial property owners — offices, retail, mixed-use',
+        'Anyone who hasn\'t had their water heater serviced in the last 12 months',
+        'Property management companies looking to add preventive maintenance to their program',
+      ],
+    },
+    results: {
+      heading: 'What You Get From Our Maintenance Program',
+      body: 'A properly maintained water heater lasts years longer, runs more efficiently, and is far less likely to fail at the worst possible moment.',
+      outcomes: [
+        'Full sediment flush to restore heating efficiency and reduce energy costs',
+        'Anode rod inspection and replacement to prevent tank corrosion',
+        'Pressure relief valve test to ensure safe operation',
+        'Thermostat calibration for consistent, efficient hot water',
+        'Visual inspection for leaks, corrosion, and code compliance',
+        'Written service report for your records or property documentation',
+        'Extended water heater lifespan — often by 5+ years',
       ],
     },
   },

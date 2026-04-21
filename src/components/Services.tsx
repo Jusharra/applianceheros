@@ -1,7 +1,7 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-const services = [
+const services: { slug: string; emoji: string; name: string; description: string; issues: string[]; startingAt: number; signature?: boolean }[] = [
   { slug: 'refrigerator-repair', emoji: '🧊', name: 'Refrigerator Repair', description: 'Not cooling, leaking, making noise, or ice maker issues — we diagnose and fix fast.', issues: ['Not cooling', 'Leaking water', 'Noisy compressor', 'Ice maker broken'], startingAt: 145 },
   { slug: 'washer-repair', emoji: '🫧', name: 'Washer Repair', description: 'Washer not spinning, leaking, or failing to drain? We\'ll get your laundry moving again.', issues: ['Not spinning', 'Leaking', 'Won\'t drain', 'Error codes'], startingAt: 125 },
   { slug: 'dryer-repair', emoji: '💨', name: 'Dryer Repair', description: 'Dryer not heating, taking too long, or making strange noises — we fix all types.', issues: ['Not heating', 'Takes too long', 'Not tumbling', 'Excessive noise'], startingAt: 115 },
@@ -12,6 +12,7 @@ const services = [
   { slug: 'freezer-repair', emoji: '❄️', name: 'Freezer Repair', description: 'Chest or upright freezer not freezing, frost buildup, or leaking — we\'ve got you covered.', issues: ['Not freezing', 'Frost buildup', 'Leaking', 'Compressor issues'], startingAt: 140 },
   { slug: 'ice-maker-repair', emoji: '🧊', name: 'Ice Maker Repair', description: 'Built-in or standalone ice maker not producing ice or dispensing? Quick repair service.', issues: ['No ice production', 'Slow ice', 'Won\'t dispense', 'Leaking'], startingAt: 130 },
   { slug: 'appliance-installation', emoji: '🔧', name: 'Appliance Installation', description: 'New appliance? We install refrigerators, washers, dryers, dishwashers & more — safely.', issues: ['New appliance hookup', 'Old appliance removal', 'Gas line connection', 'Water line hookup'], startingAt: 95 },
+  { slug: 'water-heater-maintenance', emoji: '💧', name: 'Water Heater Maintenance', description: 'Residential & commercial water heater maintenance programs. Extend lifespan, cut energy costs.', issues: ['Sediment buildup', 'Anode rod corrosion', 'Pressure valve wear', 'Efficiency loss'], startingAt: 89, signature: true },
 ]
 
 export default function Services() {
@@ -42,10 +43,16 @@ export default function Services() {
           {services.map((service) => (
             <div
               key={service.name}
-              className="group bg-white rounded-2xl border border-slate-200 hover:border-orange-300 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className={`group bg-white rounded-2xl border hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col ${service.signature ? 'border-orange-400 ring-2 ring-orange-400/30' : 'border-slate-200 hover:border-orange-300'}`}
             >
               {/* Card header */}
               <div className="p-5 border-b border-slate-100">
+                {service.signature && (
+                  <div className="inline-flex items-center gap-1 bg-orange-500 text-white text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full mb-3">
+                    <Star className="w-3 h-3 fill-white" />
+                    Signature Service
+                  </div>
+                )}
                 <div className="text-4xl mb-3">{service.emoji}</div>
                 <h3 className="font-bold text-slate-900 text-base mb-1">{service.name}</h3>
                 <p className="text-slate-500 text-xs leading-relaxed">{service.description}</p>

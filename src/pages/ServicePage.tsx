@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { Phone, Calendar, CheckCircle, AlertTriangle, Users, Star, ArrowLeft, ArrowRight } from 'lucide-react'
+import { Phone, Calendar, CheckCircle, AlertTriangle, Users, Star, ArrowRight, Droplets } from 'lucide-react'
 import { getServiceBySlug, services } from '../data/services'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -61,6 +61,14 @@ export default function ServicePage() {
             <span className="text-white">{service.name}</span>
           </nav>
 
+          {service.signatureService && (
+            <div className="inline-flex items-center gap-2 bg-orange-500 text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full mb-5 shadow-lg shadow-orange-500/40">
+              <Star className="w-3.5 h-3.5 fill-white" />
+              Signature Service
+              <Droplets className="w-3.5 h-3.5" />
+            </div>
+          )}
+
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
             {service.name}
           </h1>
@@ -95,10 +103,63 @@ export default function ServicePage() {
         </div>
       </section>
 
-      {/* ── Starting Price Strip ── */}
-      <div className="bg-orange-500 text-white text-center py-3 px-4 font-semibold text-sm md:text-base">
-        {service.name} starting at <strong>${service.startingAt}</strong> — Call <a href="tel:+16617247085" className="underline">(661) 724-7085</a> for a free estimate
-      </div>
+      {/* ── Pricing: tiers or simple strip ── */}
+      {service.pricingTiers ? (
+        <section className="py-14 md:py-20 bg-slate-950">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <span className="inline-block text-orange-400 font-semibold text-sm uppercase tracking-wider mb-3">Pricing</span>
+              <h2 className="text-2xl md:text-3xl font-black text-white">Simple, Transparent Pricing</h2>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              {service.pricingTiers.map((tier) => (
+                <div
+                  key={tier.label}
+                  className={`relative rounded-2xl p-6 flex flex-col gap-3 ${
+                    tier.highlight
+                      ? 'bg-orange-500 shadow-xl shadow-orange-500/30 scale-[1.02]'
+                      : 'bg-white/5 border border-white/10'
+                  }`}
+                >
+                  {tier.highlight && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-black uppercase tracking-wide px-3 py-1 rounded-full shadow">
+                      Best Value
+                    </span>
+                  )}
+                  <p className={`text-sm font-semibold uppercase tracking-wide ${tier.highlight ? 'text-orange-100' : 'text-slate-400'}`}>
+                    {tier.label}
+                  </p>
+                  <div>
+                    <span className={`text-4xl font-black ${tier.highlight ? 'text-white' : 'text-orange-400'}`}>{tier.price}</span>
+                    <span className={`text-sm ml-1.5 ${tier.highlight ? 'text-orange-100' : 'text-slate-400'}`}>{tier.unit}</span>
+                  </div>
+                  <p className={`text-sm leading-relaxed flex-1 ${tier.highlight ? 'text-orange-50' : 'text-slate-400'}`}>{tier.description}</p>
+                </div>
+              ))}
+            </div>
+            {service.trialOffer && (
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div className="flex-1">
+                  <p className="text-orange-400 font-bold text-sm uppercase tracking-wider mb-2">Try Before You Commit</p>
+                  <h3 className="text-white font-bold text-xl mb-2">Let Us Service 1–5 Units First</h3>
+                  <p className="text-slate-300 leading-relaxed text-sm">{service.trialOffer}</p>
+                </div>
+                <a
+                  href="tel:+16617247085"
+                  className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 shadow-lg active:scale-95 whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4" />
+                  Schedule the Trial
+                </a>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <div className="bg-orange-500 text-white text-center py-3 px-4 font-semibold text-sm md:text-base">
+          {service.name} starting at <strong>${service.startingAt}</strong> — Call <a href="tel:+16617247085" className="underline">(661) 724-7085</a> for a free estimate
+        </div>
+      )}
 
       {/* ── The Problem ── */}
       <section className="py-16 md:py-24 bg-white">

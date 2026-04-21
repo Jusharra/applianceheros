@@ -9,6 +9,7 @@ import ServiceBooking from './components/ServiceBooking'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ServicePage from './pages/ServicePage'
+import WaterHeaterFeature from './components/WaterHeaterFeature'
 
 function HomePage() {
   return (
@@ -17,6 +18,7 @@ function HomePage() {
       <main>
         <Hero />
         <WhatWeDo />
+        <WaterHeaterFeature />
         <Services />
         <QuoteCalculator />
         <ServiceBooking />
