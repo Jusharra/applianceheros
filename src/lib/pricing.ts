@@ -13,6 +13,7 @@ export const WATER_HEATER_BASES: Record<string, number> = {
 // fraction of a full install, emergency replacement runs slightly above it.
 export const SERVICE_TYPE_MULTIPLIERS: Record<string, number> = {
   'Installation': 1.0,
+  'Replacement': 0.95,
   'Emergency Replacement': 1.05,
   'Repair': 0.15,
   'Maintenance / Tune-Up': 0.09,

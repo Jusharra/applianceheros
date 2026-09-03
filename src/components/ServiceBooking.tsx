@@ -318,6 +318,7 @@ export default function ServiceBooking() {
                   {[
                     { value: 'Installation', emoji: '📦', desc: 'New tank or tankless water heater installation' },
                     { value: 'Repair', emoji: '🔧', desc: 'Fix a water heater that\'s leaking, not heating, or making noise' },
+                    { value: 'Replacement', emoji: '🔄', desc: 'Aging or costly-to-repair unit — planned tank or tankless swap' },
                     { value: 'Emergency Replacement', emoji: '⚡', desc: 'Tank failed or leaking — need same-day replacement' },
                     { value: 'Maintenance / Tune-Up', emoji: '💧', desc: 'Water heater maintenance — residential & commercial' },
                   ].map((opt) => (

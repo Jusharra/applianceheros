@@ -3,6 +3,7 @@ import { Phone, Mail } from 'lucide-react'
 const serviceLinks = [
   'Water Heater Installation',
   'Water Heater Repair',
+  'Water Heater Replacement',
   'Water Heater Maintenance',
   'Emergency Replacement',
 ]

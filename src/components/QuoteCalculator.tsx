@@ -3,7 +3,8 @@ import { Calculator, Calendar, ChevronDown, Info, Zap } from 'lucide-react'
 
 const appliances = [
   { label: 'Water Heater Repair', value: 'repair', base: 200 },
-  { label: 'Water Heater Installation (New/Replacement)', value: 'installation', base: 1100 },
+  { label: 'Water Heater Installation (New Unit)', value: 'installation', base: 1100 },
+  { label: 'Water Heater Replacement (Existing Unit)', value: 'replacement', base: 950 },
   { label: 'Water Heater Maintenance', value: 'maintenance', base: 120 },
   { label: 'Emergency Replacement', value: 'emergency', base: 1300 },
 ]

@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 const services: { slug: string; emoji: string; name: string; description: string; issues: string[]; startingAt: number }[] = [
   { slug: 'water-heater-installation', emoji: '🔧', name: 'Water Heater Installation', description: 'New tank or tankless install — gas or electric, code-compliant, and done right the first time.', issues: ['Tank & tankless', 'Gas & electric', 'Old unit haul-away', 'Code-compliant'], startingAt: 999 },
   { slug: 'water-heater-repair', emoji: '💦', name: 'Water Heater Repair', description: 'No hot water, leaks, or strange noises? We diagnose and repair tank & tankless units fast.', issues: ['No hot water', 'Leaking', 'Pilot light out', 'Rusty water'], startingAt: 165 },
+  { slug: 'water-heater-replacement', emoji: '🔄', name: 'Water Heater Replacement', description: 'Aging unit costing more to repair than it\'s worth? Get a free repair-vs-replace assessment.', issues: ['10+ years old', 'Frequent repairs', 'Rising energy bills', 'Free assessment'], startingAt: 999 },
   { slug: 'water-heater-maintenance', emoji: '🛠️', name: 'Water Heater Maintenance', description: 'Residential & commercial maintenance programs that extend lifespan and cut energy costs.', issues: ['Sediment flush', 'Anode rod check', 'Pressure valve test', 'Annual contracts'], startingAt: 89 },
-  { slug: 'emergency-water-heater-replacement', emoji: '🚨', name: 'Emergency Replacement', description: 'Tank ruptured or dead? Same-day emergency replacement to get your hot water back today.', issues: ['Same-day service', 'Ruptured tanks', '10+ year old units', 'Insurance docs'], startingAt: 1399 },
+  { slug: 'emergency-water-heater-replacement', emoji: '🚨', name: 'Emergency Replacement', description: 'Tank actively leaking or already dead? Same-day emergency replacement, today.', issues: ['Same-day service', 'Ruptured tanks', 'Active flooding', 'Insurance docs'], startingAt: 1399 },
 ]
 
 export default function Services() {
@@ -32,7 +33,7 @@ export default function Services() {
         </div>
 
         {/* Services grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {services.map((service) => (
             <div
               key={service.name}
