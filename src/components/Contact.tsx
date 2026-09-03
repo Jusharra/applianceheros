@@ -209,9 +209,9 @@ export default function Contact() {
 
             {/* Emergency CTA */}
             <div className="bg-orange-500 rounded-xl p-6 text-center">
-              <h3 className="text-white font-black text-xl mb-2">Appliance Emergency?</h3>
+              <h3 className="text-white font-black text-xl mb-2">Water Heater Emergency?</h3>
               <p className="text-orange-100 text-sm mb-4">
-                Call us right now. We offer same-day service and our technicians are standing by.
+                Leaking or no hot water? Call us right now — we offer same-day service and our technicians are standing by.
               </p>
               <a
                 href="tel:+16617247085"
@@ -228,7 +228,7 @@ export default function Contact() {
               onClick={() => scrollTo('#booking')}
               className="w-full py-4 border-2 border-slate-600 hover:border-orange-500 text-white hover:text-orange-400 font-semibold rounded-xl transition-all duration-200 text-sm"
             >
-              Or Book Online → Schedule a Repair
+              Or Book Online → Schedule Service
             </button>
           </div>
         </div>

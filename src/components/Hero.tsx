@@ -45,15 +45,15 @@ export default function Hero() {
             {/* Headline */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-6">
               Your Local{' '}
-              <span className="text-orange-400">Appliance</span>
+              <span className="text-orange-400">Water Heater</span>
               <br />
-              Repair Heroes
+              Heroes
             </h1>
 
             {/* Subtext */}
             <p className="text-lg md:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed">
-              Fast, affordable, and reliable appliance repair across Fresno, Clovis, Visalia & beyond.
-              We fix it right — the first time.
+              Installation, repair, maintenance & emergency replacement across Fresno, Clovis, Visalia & beyond.
+              Tank or tankless — we fix it right, the first time.
             </p>
 
             {/* Trust badges */}
@@ -76,7 +76,7 @@ export default function Hero() {
                 className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-4 rounded-xl text-lg transition-all duration-200 shadow-xl hover:shadow-orange-500/30 active:scale-95"
               >
                 <Calendar className="w-5 h-5" />
-                Book a Repair Today
+                Book Service Today
               </button>
               <button
                 onClick={() => scrollTo('#quote')}
@@ -119,7 +119,7 @@ export default function Hero() {
         {/* Stats bar */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
           {[
-            { value: '5,000+', label: 'Repairs Completed' },
+            { value: '2,500+', label: 'Water Heaters Serviced' },
             { value: '20+', label: 'Years Experience' },
             { value: '4.9★', label: 'Average Rating' },
             { value: '90 Days', label: 'Parts Warranty' },

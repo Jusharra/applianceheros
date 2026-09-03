@@ -5,8 +5,11 @@ import { submitBooking } from '@/lib/webhooks'
 import { calcEstimate } from '@/lib/pricing'
 
 const applianceOptions = [
-  'Refrigerator', 'Washer', 'Dryer', 'Dishwasher', 'Oven / Range',
-  'Microwave', 'Freezer', 'Ice Maker', 'Water Heater', 'Garbage Disposal', 'Other',
+  'Tank Water Heater – Gas',
+  'Tank Water Heater – Electric',
+  'Tankless Water Heater – Gas',
+  'Tankless Water Heater – Electric',
+  'Not Sure / Need Assessment',
 ]
 
 const timeOptions = [
@@ -48,7 +51,7 @@ export default function ServiceBooking() {
     if (!form.address.trim()) errs.address = 'Address is required'
     if (!form.city.trim()) errs.city = 'City is required'
     if (!form.serviceType) errs.serviceType = 'Select a service type'
-    if (!form.appliance) errs.appliance = 'Select an appliance'
+    if (!form.appliance) errs.appliance = 'Select a water heater type'
     if (!form.issue.trim()) errs.issue = 'Describe the issue'
     if (!form.preferredDate) errs.preferredDate = 'Select a preferred date'
     return errs
@@ -68,7 +71,7 @@ export default function ServiceBooking() {
       return
     }
 
-    const estimate = calcEstimate(form.appliance, form.urgency)
+    const estimate = calcEstimate(form.appliance, form.serviceType, form.urgency)
     setSubmitting(true)
     try {
       await submitBooking({
@@ -113,7 +116,7 @@ export default function ServiceBooking() {
           <h2 className="text-3xl font-black text-slate-900 mb-3">Booking Request Received!</h2>
           <p className="text-slate-600 mb-2 text-lg">
             Thank you, <strong>{form.name}</strong>. We've got your request for{' '}
-            <strong>{form.appliance}</strong> repair.
+            <strong>{form.serviceType}</strong>.
           </p>
           <p className="text-slate-500 mb-8">
             A technician will call you at <strong>{form.phone}</strong> within the next hour to confirm your appointment.
@@ -121,12 +124,13 @@ export default function ServiceBooking() {
           <div className="bg-slate-50 rounded-xl p-6 text-left mb-8 border border-slate-200">
             <h3 className="font-bold text-slate-700 mb-3 text-sm uppercase tracking-wide">Booking Summary</h3>
             <div className="space-y-2 text-sm text-slate-600">
-              <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Appliance:</span><span>{form.appliance}</span></div>
+              <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Service:</span><span>{form.serviceType}</span></div>
+              <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Water Heater:</span><span>{form.appliance}</span></div>
               <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Address:</span><span>{form.address}, {form.city}{form.zip ? `, CA ${form.zip}` : ''}</span></div>
               <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Preferred Date:</span><span>{form.preferredDate}</span></div>
               {form.preferredTime && <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Preferred Time:</span><span>{form.preferredTime}</span></div>}
               {(() => {
-                const est = calcEstimate(form.appliance, form.urgency)
+                const est = calcEstimate(form.appliance, form.serviceType, form.urgency)
                 return est ? (
                   <div className="flex gap-2 pt-1 border-t border-slate-200 mt-1">
                     <span className="font-medium w-28 flex-shrink-0 text-orange-600">Est. Price:</span>
@@ -154,12 +158,12 @@ export default function ServiceBooking() {
           {/* Left info panel */}
           <div className="lg:col-span-2">
             <span className="inline-block text-orange-500 font-semibold text-sm uppercase tracking-wider mb-3">
-              Book a Repair
+              Book Service
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 leading-tight">
               Schedule Your
               <br />
-              <span className="text-orange-500">Appliance Repair</span>
+              <span className="text-orange-500">Water Heater Service</span>
             </h2>
             <p className="text-slate-600 mb-8 leading-relaxed">
               Fill out the form and we'll have a certified technician at your door as soon as today.
@@ -169,10 +173,10 @@ export default function ServiceBooking() {
             {/* How it works */}
             <div className="space-y-5">
               {[
-                { step: '01', title: 'Submit the form', desc: 'Tell us about your appliance and preferred time.' },
+                { step: '01', title: 'Submit the form', desc: 'Tell us about your water heater and preferred time.' },
                 { step: '02', title: 'We call to confirm', desc: 'Expect a call within 1 hour to confirm the booking.' },
-                { step: '03', title: 'Tech arrives', desc: 'Your tech arrives on time, diagnoses, and quotes the fix.' },
-                { step: '04', title: 'Appliance fixed!', desc: 'We repair it right with a 90-day warranty on all work.' },
+                { step: '03', title: 'Tech arrives', desc: 'Your tech arrives on time, diagnoses, and quotes the job.' },
+                { step: '04', title: 'Hot water restored!', desc: 'We get it done right with a 90-day warranty on all work.' },
               ].map(({ step, title, desc }) => (
                 <div key={step} className="flex gap-4">
                   <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-black">
@@ -312,9 +316,9 @@ export default function ServiceBooking() {
                 <p className="text-slate-500 text-xs mb-4">What kind of service do you need?</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
-                    { value: 'Appliance Repair', emoji: '🔧', desc: 'Fix a broken or malfunctioning appliance' },
-                    { value: 'Appliance Diagnostic', emoji: '🔍', desc: 'Not sure what\'s wrong? We\'ll figure it out' },
-                    { value: 'Urgent / Emergency Repair', emoji: '⚡', desc: 'Appliance failure that can\'t wait' },
+                    { value: 'Installation', emoji: '📦', desc: 'New tank or tankless water heater installation' },
+                    { value: 'Repair', emoji: '🔧', desc: 'Fix a water heater that\'s leaking, not heating, or making noise' },
+                    { value: 'Emergency Replacement', emoji: '⚡', desc: 'Tank failed or leaking — need same-day replacement' },
                     { value: 'Maintenance / Tune-Up', emoji: '💧', desc: 'Water heater maintenance — residential & commercial' },
                   ].map((opt) => (
                     <button
@@ -335,38 +339,27 @@ export default function ServiceBooking() {
                     </button>
                   ))}
                 </div>
-                {/* Coming soon */}
-                <div className="mt-3">
-                  <div className="relative p-4 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 cursor-not-allowed">
-                    <span className="absolute top-2 right-2 bg-slate-300 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
-                      Coming Soon
-                    </span>
-                    <div className="text-2xl mb-1">📦</div>
-                    <div className="font-bold text-sm text-slate-500">Installation</div>
-                    <div className="text-slate-400 text-xs mt-0.5 leading-snug">New appliance setup</div>
-                  </div>
-                </div>
                 {errors.serviceType && <p className="text-red-500 text-xs mt-2">{errors.serviceType}</p>}
               </div>
 
               <hr className="border-slate-100" />
 
-              {/* Appliance & issue */}
+              {/* Water heater & issue */}
               <div>
                 <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-orange-500" />
-                  Appliance Details
+                  Water Heater Details
                 </h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="form-label">Appliance Type *</label>
+                    <label className="form-label">Water Heater Type *</label>
                     <div className="relative">
                       <select
                         className={`form-select pr-10 ${errors.appliance ? 'border-red-400 ring-1 ring-red-400' : ''}`}
                         value={form.appliance}
                         onChange={(e) => handleChange('appliance', e.target.value)}
                       >
-                        <option value="">— Select appliance —</option>
+                        <option value="">— Select water heater type —</option>
                         {applianceOptions.map((a) => (
                           <option key={a} value={a}>{a}</option>
                         ))}
@@ -377,12 +370,12 @@ export default function ServiceBooking() {
                   </div>
                   <div>
                     <label className="form-label">
-                      <span className="flex items-center gap-1.5"><MessageSquare className="w-3.5 h-3.5" /> Describe the Issue *</span>
+                      <span className="flex items-center gap-1.5"><MessageSquare className="w-3.5 h-3.5" /> Describe What You Need *</span>
                     </label>
                     <textarea
                       rows={3}
                       className={`form-input resize-none ${errors.issue ? 'border-red-400 ring-1 ring-red-400' : ''}`}
-                      placeholder="e.g. Refrigerator stopped cooling overnight, making clicking noise..."
+                      placeholder="e.g. No hot water since this morning, small leak near the base of the tank..."
                       value={form.issue}
                       onChange={(e) => handleChange('issue', e.target.value)}
                     />
@@ -458,7 +451,7 @@ export default function ServiceBooking() {
 
                 {/* Live price estimate */}
                 {(() => {
-                  const est = form.appliance ? calcEstimate(form.appliance, form.urgency) : null
+                  const est = form.appliance && form.serviceType ? calcEstimate(form.appliance, form.serviceType, form.urgency) : null
                   if (!est) return null
                   return (
                     <div className="flex items-center justify-between bg-slate-900 rounded-xl px-5 py-4 mt-1">
@@ -495,7 +488,7 @@ export default function ServiceBooking() {
               </button>
 
               <p className="text-center text-xs text-slate-400">
-                By submitting, you agree to be contacted about your repair. We never spam.
+                By submitting, you agree to be contacted about your service request. We never spam.
               </p>
             </form>
           </div>

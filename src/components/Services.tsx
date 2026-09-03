@@ -1,18 +1,11 @@
-import { ArrowRight, Star } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-const services: { slug: string; emoji: string; name: string; description: string; issues: string[]; startingAt: number; signature?: boolean }[] = [
-  { slug: 'refrigerator-repair', emoji: '🧊', name: 'Refrigerator Repair', description: 'Not cooling, leaking, making noise, or ice maker issues — we diagnose and fix fast.', issues: ['Not cooling', 'Leaking water', 'Noisy compressor', 'Ice maker broken'], startingAt: 145 },
-  { slug: 'washer-repair', emoji: '🫧', name: 'Washer Repair', description: 'Washer not spinning, leaking, or failing to drain? We\'ll get your laundry moving again.', issues: ['Not spinning', 'Leaking', 'Won\'t drain', 'Error codes'], startingAt: 125 },
-  { slug: 'dryer-repair', emoji: '💨', name: 'Dryer Repair', description: 'Dryer not heating, taking too long, or making strange noises — we fix all types.', issues: ['Not heating', 'Takes too long', 'Not tumbling', 'Excessive noise'], startingAt: 115 },
-  { slug: 'dishwasher-repair', emoji: '🍽️', name: 'Dishwasher Repair', description: 'Dishes still dirty, water not draining, or door won\'t latch? We handle it all.', issues: ['Not cleaning', 'Won\'t drain', 'Leaking door', 'Won\'t start'], startingAt: 120 },
-  { slug: 'oven-range-repair', emoji: '🔥', name: 'Oven & Range Repair', description: 'Oven not heating, burner not igniting, or temperature issues — get back to cooking.', issues: ['Not heating', 'Burner won\'t ignite', 'Door not sealing', 'Inaccurate temp'], startingAt: 135 },
-  { slug: 'stove-cooktop-repair', emoji: '🍳', name: 'Stove & Cooktop Repair', description: 'Gas or electric cooktop not heating? Burner won\'t light? We fix all types.', issues: ['Burner won\'t ignite', 'Not heating', 'Clicking constantly', 'Cracked cooktop'], startingAt: 125 },
-  { slug: 'microwave-repair', emoji: '🌡️', name: 'Microwave Repair', description: 'Not heating food, sparking, turntable issues — fast microwave diagnostics and repair.', issues: ['Not heating', 'Sparking inside', 'Display issues', 'Door problems'], startingAt: 95 },
-  { slug: 'freezer-repair', emoji: '❄️', name: 'Freezer Repair', description: 'Chest or upright freezer not freezing, frost buildup, or leaking — we\'ve got you covered.', issues: ['Not freezing', 'Frost buildup', 'Leaking', 'Compressor issues'], startingAt: 140 },
-  { slug: 'ice-maker-repair', emoji: '🧊', name: 'Ice Maker Repair', description: 'Built-in or standalone ice maker not producing ice or dispensing? Quick repair service.', issues: ['No ice production', 'Slow ice', 'Won\'t dispense', 'Leaking'], startingAt: 130 },
-  { slug: 'appliance-installation', emoji: '🔧', name: 'Appliance Installation', description: 'New appliance? We install refrigerators, washers, dryers, dishwashers & more — safely.', issues: ['New appliance hookup', 'Old appliance removal', 'Gas line connection', 'Water line hookup'], startingAt: 95 },
-  { slug: 'water-heater-maintenance', emoji: '💧', name: 'Water Heater Maintenance', description: 'Residential & commercial water heater maintenance programs. Extend lifespan, cut energy costs.', issues: ['Sediment buildup', 'Anode rod corrosion', 'Pressure valve wear', 'Efficiency loss'], startingAt: 89, signature: true },
+const services: { slug: string; emoji: string; name: string; description: string; issues: string[]; startingAt: number }[] = [
+  { slug: 'water-heater-installation', emoji: '🔧', name: 'Water Heater Installation', description: 'New tank or tankless install — gas or electric, code-compliant, and done right the first time.', issues: ['Tank & tankless', 'Gas & electric', 'Old unit haul-away', 'Code-compliant'], startingAt: 999 },
+  { slug: 'water-heater-repair', emoji: '💦', name: 'Water Heater Repair', description: 'No hot water, leaks, or strange noises? We diagnose and repair tank & tankless units fast.', issues: ['No hot water', 'Leaking', 'Pilot light out', 'Rusty water'], startingAt: 165 },
+  { slug: 'water-heater-maintenance', emoji: '🛠️', name: 'Water Heater Maintenance', description: 'Residential & commercial maintenance programs that extend lifespan and cut energy costs.', issues: ['Sediment flush', 'Anode rod check', 'Pressure valve test', 'Annual contracts'], startingAt: 89 },
+  { slug: 'emergency-water-heater-replacement', emoji: '🚨', name: 'Emergency Replacement', description: 'Tank ruptured or dead? Same-day emergency replacement to get your hot water back today.', issues: ['Same-day service', 'Ruptured tanks', '10+ year old units', 'Insurance docs'], startingAt: 1399 },
 ]
 
 export default function Services() {
@@ -26,15 +19,15 @@ export default function Services() {
         {/* Header */}
         <div className="text-center mb-14">
           <span className="inline-block text-orange-500 font-semibold text-sm uppercase tracking-wider mb-3">
-            What We Fix
+            Our Services
           </span>
           <h2 className="section-heading">
-            Expert Repair for Every
+            Complete Water Heater Service
             <br />
-            <span className="text-orange-500">Appliance in Your Home</span>
+            <span className="text-orange-500">For Every Central Valley Home</span>
           </h2>
           <p className="section-subheading">
-            From the kitchen to the laundry room, our certified technicians repair all major household appliances.
+            Installation, repair, maintenance, and emergency replacement — tank or tankless, gas or electric.
           </p>
         </div>
 
@@ -43,24 +36,18 @@ export default function Services() {
           {services.map((service) => (
             <div
               key={service.name}
-              className={`group bg-white rounded-2xl border hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col ${service.signature ? 'border-orange-400 ring-2 ring-orange-400/30' : 'border-slate-200 hover:border-orange-300'}`}
+              className="group bg-white rounded-2xl border border-slate-200 hover:border-orange-300 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
               {/* Card header */}
               <div className="p-5 border-b border-slate-100">
-                {service.signature && (
-                  <div className="inline-flex items-center gap-1 bg-orange-500 text-white text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full mb-3">
-                    <Star className="w-3 h-3 fill-white" />
-                    Signature Service
-                  </div>
-                )}
                 <div className="text-4xl mb-3">{service.emoji}</div>
                 <h3 className="font-bold text-slate-900 text-base mb-1">{service.name}</h3>
                 <p className="text-slate-500 text-xs leading-relaxed">{service.description}</p>
               </div>
 
-              {/* Common issues */}
+              {/* Highlights */}
               <div className="p-4 flex-1">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Common Issues</p>
+                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Highlights</p>
                 <ul className="space-y-1">
                   {service.issues.map((issue) => (
                     <li key={issue} className="flex items-center gap-2 text-xs text-slate-600">
@@ -75,7 +62,7 @@ export default function Services() {
               <div className="px-4 pb-4 flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-400 font-medium">Starting at</span>
-                  <span className="text-lg font-black text-brand-blue">${service.startingAt}</span>
+                  <span className="text-lg font-black text-brand-blue">${service.startingAt.toLocaleString()}</span>
                 </div>
                 <Link
                   to={`/services/${service.slug}`}
@@ -91,8 +78,8 @@ export default function Services() {
 
         {/* Bottom CTA */}
         <div className="text-center bg-white rounded-2xl border border-slate-200 p-8">
-          <p className="text-slate-600 mb-2">Don't see your appliance listed?</p>
-          <h3 className="text-xl font-bold text-slate-900 mb-4">We repair many more — just give us a call!</h3>
+          <p className="text-slate-600 mb-2">Not sure which service you need?</p>
+          <h3 className="text-xl font-bold text-slate-900 mb-4">Every water heater problem is different — just give us a call.</h3>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
               onClick={() => scrollTo('#quote')}

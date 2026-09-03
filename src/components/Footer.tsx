@@ -1,14 +1,10 @@
 import { Phone, Mail } from 'lucide-react'
 
 const serviceLinks = [
-  'Refrigerator Repair',
-  'Washer Repair',
-  'Dryer Repair',
-  'Dishwasher Repair',
-  'Oven & Range Repair',
-  'Microwave Repair',
-  'Freezer Repair',
-  'Ice Maker Repair',
+  'Water Heater Installation',
+  'Water Heater Repair',
+  'Water Heater Maintenance',
+  'Emergency Replacement',
 ]
 
 const quickLinks = [
@@ -44,7 +40,7 @@ export default function Footer() {
       <div className="bg-orange-500 py-5 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <p className="text-white font-bold text-lg leading-tight">Ready to get your appliance fixed?</p>
+            <p className="text-white font-bold text-lg leading-tight">Ready to get your hot water back?</p>
             <p className="text-orange-100 text-sm">Same-day service available. Call us or book online now.</p>
           </div>
           <div className="flex gap-3">
@@ -82,7 +78,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed mb-5">
-              Your trusted local appliance repair specialists in the Central Valley.
+              Your trusted local water heater installation, repair & maintenance specialists in the Central Valley.
               Locally owned and operated since 2005.
             </p>
             <div className="space-y-2">

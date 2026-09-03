@@ -2,27 +2,16 @@ import { useState } from 'react'
 import { Calculator, Calendar, ChevronDown, Info, Zap } from 'lucide-react'
 
 const appliances = [
-  { label: 'Refrigerator', value: 'refrigerator', base: 175 },
-  { label: 'Washer', value: 'washer', base: 145 },
-  { label: 'Dryer', value: 'dryer', base: 125 },
-  { label: 'Dishwasher', value: 'dishwasher', base: 135 },
-  { label: 'Oven / Range', value: 'oven', base: 155 },
-  { label: 'Microwave', value: 'microwave', base: 95 },
-  { label: 'Freezer', value: 'freezer', base: 155 },
-  { label: 'Ice Maker', value: 'icemaker', base: 165 },
-  { label: 'Garbage Disposal', value: 'disposal', base: 95 },
-  { label: 'Other Appliance', value: 'other', base: 145 },
+  { label: 'Water Heater Repair', value: 'repair', base: 200 },
+  { label: 'Water Heater Installation (New/Replacement)', value: 'installation', base: 1100 },
+  { label: 'Water Heater Maintenance', value: 'maintenance', base: 120 },
+  { label: 'Emergency Replacement', value: 'emergency', base: 1300 },
 ]
 
 const issueTypes = [
-  { label: 'Won\'t turn on / completely dead', value: 'dead', multiplier: 1.0 },
-  { label: 'Not performing main function', value: 'main', multiplier: 1.1 },
-  { label: 'Making strange noises', value: 'noise', multiplier: 0.9 },
-  { label: 'Leaking water or gas smell', value: 'leak', multiplier: 1.2 },
-  { label: 'Error code / display issue', value: 'error', multiplier: 0.85 },
-  { label: 'Temperature problems', value: 'temp', multiplier: 1.1 },
-  { label: 'Physical damage (door, handle)', value: 'physical', multiplier: 1.3 },
-  { label: 'Routine maintenance / tune-up', value: 'maintenance', multiplier: 0.6 },
+  { label: 'Tank Water Heater', value: 'tank', multiplier: 1.0 },
+  { label: 'Tankless Water Heater', value: 'tankless', multiplier: 1.7 },
+  { label: 'Not Sure / Need Assessment', value: 'notsure', multiplier: 1.15 },
 ]
 
 const urgencyOptions = [
@@ -93,7 +82,7 @@ export default function QuoteCalculator() {
               Instant Quote Calculator
             </span>
             <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
-              Know Your Repair Cost
+              Know Your Water Heater Cost
               <br />
               <span className="text-orange-400">Before We Arrive</span>
             </h2>
@@ -108,7 +97,7 @@ export default function QuoteCalculator() {
                 'Estimates include parts and labor',
                 'Final price confirmed before work begins',
                 'No charge if we can\'t fix it',
-                '90-day warranty on all repairs',
+                '90-day warranty on all work',
               ].map((point) => (
                 <div key={point} className="flex items-center gap-3">
                   <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
@@ -126,14 +115,14 @@ export default function QuoteCalculator() {
           <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
             <div className="bg-orange-500 px-6 py-4 flex items-center gap-2">
               <Zap className="w-5 h-5 text-white" fill="white" />
-              <span className="text-white font-bold text-base">Estimate My Repair Cost</span>
+              <span className="text-white font-bold text-base">Estimate My Water Heater Cost</span>
             </div>
 
             <div className="p-6 space-y-5">
-              {/* Appliance select */}
+              {/* Service select */}
               <div>
                 <label className="form-label">
-                  What appliance needs repair?
+                  What do you need?
                 </label>
                 <div className="relative">
                   <select
@@ -141,7 +130,7 @@ export default function QuoteCalculator() {
                     value={appliance}
                     onChange={(e) => { setAppliance(e.target.value); setCalculated(false) }}
                   >
-                    <option value="">— Select appliance —</option>
+                    <option value="">— Select a service —</option>
                     {appliances.map((a) => (
                       <option key={a.value} value={a.value}>{a.label}</option>
                     ))}
@@ -150,10 +139,10 @@ export default function QuoteCalculator() {
                 </div>
               </div>
 
-              {/* Issue select */}
+              {/* Tank / tankless select */}
               <div>
                 <label className="form-label">
-                  What's the issue?
+                  Tank or tankless?
                 </label>
                 <div className="relative">
                   <select
@@ -162,7 +151,7 @@ export default function QuoteCalculator() {
                     onChange={(e) => { setIssue(e.target.value); setCalculated(false) }}
                     disabled={!appliance}
                   >
-                    <option value="">— Describe the problem —</option>
+                    <option value="">— Select type —</option>
                     {issueTypes.map((i) => (
                       <option key={i.value} value={i.value}>{i.label}</option>
                     ))}
@@ -220,14 +209,14 @@ export default function QuoteCalculator() {
               {calculated && estimate && (
                 <div className="bg-gradient-to-br from-slate-900 to-brand-blue rounded-xl p-5 text-white">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-slate-300 text-sm font-medium">Estimated Repair Cost</span>
+                    <span className="text-slate-300 text-sm font-medium">Estimated Cost</span>
                     <div className="flex items-center gap-1 text-xs text-slate-400">
                       <Info className="w-3 h-3" />
                       Before diagnosis
                     </div>
                   </div>
                   <div className="text-4xl font-black text-orange-400 mb-1">
-                    ${estimate.low}–${estimate.high}
+                    ${estimate.low.toLocaleString()}–${estimate.high.toLocaleString()}
                   </div>
                   <p className="text-slate-400 text-xs mb-4">
                     Includes parts &amp; labor. Final price confirmed on-site before work begins.
@@ -238,7 +227,7 @@ export default function QuoteCalculator() {
                     className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold py-2.5 rounded-lg transition-all duration-200 text-sm"
                   >
                     <Calendar className="w-4 h-4" />
-                    Book This Repair Now
+                    Book This Service Now
                   </button>
                 </div>
               )}

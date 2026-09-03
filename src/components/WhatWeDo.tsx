@@ -39,7 +39,7 @@ const features = [
     bg: 'bg-orange-50',
     title: 'All Major Brands',
     description:
-      'We repair Samsung, LG, GE, Whirlpool, Maytag, Bosch, KitchenAid and virtually every brand on the market.',
+      'We install and repair Rheem, Bradford White, A.O. Smith, Rinnai, Navien, State and virtually every brand on the market.',
   },
   {
     icon: MapPin,
@@ -67,10 +67,10 @@ export default function WhatWeDo() {
           <h2 className="section-heading">
             The Central Valley's Most Trusted
             <br />
-            <span className="text-orange-500">Appliance Repair Team</span>
+            <span className="text-orange-500">Water Heater Team</span>
           </h2>
           <p className="section-subheading">
-            We've built our reputation one repair at a time. Here's what sets us apart from the competition.
+            We've built our reputation one water heater at a time. Here's what sets us apart from the competition.
           </p>
         </div>
 
@@ -100,17 +100,17 @@ export default function WhatWeDo() {
           <div className="grid md:grid-cols-2">
             <div className="p-8 md:p-10 flex flex-col justify-center">
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                Ready to Get Your Appliance Fixed?
+                Ready to Get Your Hot Water Back?
               </h3>
               <p className="text-slate-300 mb-6">
-                Don't let a broken appliance disrupt your day. Our technicians are standing by and ready to help.
+                Don't let a failing water heater disrupt your day. Our technicians are standing by and ready to help.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => scrollTo('#booking')}
                   className="btn-primary text-base"
                 >
-                  Schedule a Repair
+                  Schedule Service
                 </button>
                 <a href="tel:+16617247085" className="btn-outline-white text-base">
                   Call (661) 724-7085
@@ -120,7 +120,7 @@ export default function WhatWeDo() {
             <div className="relative hidden md:block min-h-[260px]">
               <img
                 src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80"
-                alt="Appliance repair technician at work"
+                alt="Water heater technician at work"
                 className="absolute inset-0 w-full h-full object-cover opacity-70"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#1B3A6B] to-transparent" />

@@ -24,8 +24,8 @@ export default function ServicePage() {
     // Scroll to top on page load
     window.scrollTo(0, 0)
     return () => {
-      document.title = "Central Valley Appliance Hero's | Fresno Appliance Repair"
-      metaDesc?.setAttribute('content', 'Fast, affordable appliance repair in Fresno, Clovis, Visalia & the Central Valley. Same-day service, upfront pricing, 90-day warranty.')
+      document.title = "Central Valley Appliance Hero's | Fresno Water Heater Installation & Repair"
+      metaDesc?.setAttribute('content', 'Water heater installation, repair & maintenance in Fresno, Clovis, Visalia & the Central Valley. Same-day service, upfront pricing, 90-day warranty.')
     }
   }, [service])
 
@@ -61,13 +61,10 @@ export default function ServicePage() {
             <span className="text-white">{service.name}</span>
           </nav>
 
-          {service.signatureService && (
-            <div className="inline-flex items-center gap-2 bg-orange-500 text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full mb-5 shadow-lg shadow-orange-500/40">
-              <Star className="w-3.5 h-3.5 fill-white" />
-              Signature Service
-              <Droplets className="w-3.5 h-3.5" />
-            </div>
-          )}
+          <div className="inline-flex items-center gap-2 bg-orange-500 text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full mb-5 shadow-lg shadow-orange-500/40">
+            <Droplets className="w-3.5 h-3.5" />
+            Water Heater Specialists
+          </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
             {service.name}
@@ -81,7 +78,7 @@ export default function ServicePage() {
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-4 rounded-xl text-base transition-all duration-200 shadow-xl active:scale-95"
             >
               <Calendar className="w-5 h-5" />
-              Book a Repair
+              Book This Service
             </a>
             <a
               href="tel:+16617247085"
@@ -226,7 +223,7 @@ export default function ServicePage() {
 
           {/* CTA inside results */}
           <div className="text-center">
-            <p className="text-slate-300 mb-5 text-lg">Ready to get your appliance fixed?</p>
+            <p className="text-slate-300 mb-5 text-lg">Ready to get your hot water back?</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="/#booking"
@@ -234,7 +231,7 @@ export default function ServicePage() {
                 className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-xl active:scale-95"
               >
                 <Calendar className="w-5 h-5" />
-                Schedule a Repair
+                Schedule Service
               </a>
               <a href="tel:+16617247085" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 active:scale-95">
                 <Phone className="w-5 h-5" />
@@ -249,8 +246,8 @@ export default function ServicePage() {
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="inline-block text-orange-500 font-semibold text-sm uppercase tracking-wider mb-3">What We Fix</span>
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900">Common {service.name} Issues We Repair</h2>
+            <span className="inline-block text-orange-500 font-semibold text-sm uppercase tracking-wider mb-3">{service.issuesLabel ?? 'What We Cover'}</span>
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900">{service.issuesHeading ?? `Common ${service.name} Issues We Handle`}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-12">
             {service.commonIssues.map((issue) => (
