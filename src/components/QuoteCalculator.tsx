@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Calculator, Calendar, ChevronDown, Info, Zap } from 'lucide-react'
+import { useSectionNav } from '@/lib/site'
 
 const appliances = [
   { label: 'Water Heater Repair', value: 'repair', base: 200 },
@@ -60,9 +61,7 @@ export default function QuoteCalculator() {
   const estimate = calculated ? getEstimate() : null
   const canCalculate = appliance && issue
 
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const scrollTo = useSectionNav()
 
   return (
     <section

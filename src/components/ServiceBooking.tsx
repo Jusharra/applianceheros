@@ -3,6 +3,8 @@ import { Calendar, CheckCircle, ChevronDown, Loader2, User, Phone, MapPin, Wrenc
 import { toast } from 'sonner'
 import { submitBooking } from '@/lib/webhooks'
 import { calcEstimate } from '@/lib/pricing'
+import { cities } from '@/data/cities'
+import { useSite } from '@/lib/site'
 
 const applianceOptions = [
   'Tank Water Heater – Gas',
@@ -26,7 +28,7 @@ const initialForm = {
   email: '',
   address: '',
   city: '',
-  state: 'CA',
+  state: '',
   zip: '',
   serviceType: '',
   appliance: '',
@@ -37,7 +39,8 @@ const initialForm = {
 }
 
 export default function ServiceBooking() {
-  const [form, setForm] = useState(initialForm)
+  const { city, phoneDisplay, phoneTel } = useSite()
+  const [form, setForm] = useState({ ...initialForm, state: city?.state ?? '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errors, setErrors] = useState<Partial<typeof initialForm>>({})
@@ -72,6 +75,7 @@ export default function ServiceBooking() {
     }
 
     const estimate = calcEstimate(form.appliance, form.serviceType, form.urgency)
+    const matchedCity = cities.find((c) => c.name.toLowerCase() === form.city.trim().toLowerCase())
     setSubmitting(true)
     try {
       await submitBooking({
@@ -80,7 +84,7 @@ export default function ServiceBooking() {
         email: form.email,
         address: form.address,
         city: form.city,
-        state: form.state,
+        state: form.state || (matchedCity?.state ?? ''),
         zip: form.zip,
         serviceType: form.serviceType,
         appliance: form.appliance,
@@ -95,7 +99,7 @@ export default function ServiceBooking() {
       setSubmitted(true)
       toast.success('Booking request received! We\'ll call you within 1 hour to confirm.')
     } catch {
-      toast.error('Something went wrong submitting your request. Please call us at (661) 724-7085.')
+      toast.error(`Something went wrong submitting your request. Please call us at ${phoneDisplay}.`)
     } finally {
       setSubmitting(false)
     }
@@ -126,7 +130,7 @@ export default function ServiceBooking() {
             <div className="space-y-2 text-sm text-slate-600">
               <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Service:</span><span>{form.serviceType}</span></div>
               <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Water Heater:</span><span>{form.appliance}</span></div>
-              <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Address:</span><span>{form.address}, {form.city}{form.zip ? `, CA ${form.zip}` : ''}</span></div>
+              <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Address:</span><span>{form.address}, {form.city}{form.zip ? `, ${form.state} ${form.zip}` : ''}</span></div>
               <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Preferred Date:</span><span>{form.preferredDate}</span></div>
               {form.preferredTime && <div className="flex gap-2"><span className="font-medium w-28 flex-shrink-0">Preferred Time:</span><span>{form.preferredTime}</span></div>}
               {(() => {
@@ -141,7 +145,7 @@ export default function ServiceBooking() {
             </div>
           </div>
           <button
-            onClick={() => { setSubmitted(false); setForm(initialForm) }}
+            onClick={() => { setSubmitted(false); setForm({ ...initialForm, state: city?.state ?? '' }) }}
             className="btn-primary"
           >
             Book Another Service
@@ -193,9 +197,9 @@ export default function ServiceBooking() {
             {/* Direct call */}
             <div className="mt-8 p-5 bg-slate-50 rounded-xl border border-slate-200">
               <p className="text-sm text-slate-500 mb-1">Prefer to call directly?</p>
-              <a href="tel:+16617247085" className="flex items-center gap-2 text-brand-blue font-bold text-lg hover:text-orange-500 transition-colors">
+              <a href={`tel:${phoneTel}`} className="flex items-center gap-2 text-brand-blue font-bold text-lg hover:text-orange-500 transition-colors">
                 <Phone className="w-5 h-5" />
-                (661) 724-7085
+                {phoneDisplay}
               </a>
               <p className="text-xs text-slate-400 mt-1">Available Mon–Sat 7am–7pm · Sun 9am–5pm</p>
             </div>
@@ -227,7 +231,7 @@ export default function ServiceBooking() {
                     <input
                       type="tel"
                       className={`form-input ${errors.phone ? 'border-red-400 ring-1 ring-red-400' : ''}`}
-                      placeholder="(661) 724-7085"
+                      placeholder={phoneDisplay}
                       value={form.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
                     />
@@ -274,7 +278,7 @@ export default function ServiceBooking() {
                     <input
                       type="text"
                       className={`form-input ${errors.city ? 'border-red-400 ring-1 ring-red-400' : ''}`}
-                      placeholder="Fresno"
+                      placeholder={city?.name ?? cities[0].name}
                       value={form.city}
                       onChange={(e) => handleChange('city', e.target.value)}
                     />
@@ -285,7 +289,7 @@ export default function ServiceBooking() {
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="CA"
+                      placeholder={city?.state ?? cities[0].state}
                       value={form.state}
                       onChange={(e) => handleChange('state', e.target.value.toUpperCase().slice(0, 2))}
                     />
@@ -297,7 +301,7 @@ export default function ServiceBooking() {
                       inputMode="numeric"
                       maxLength={5}
                       className="form-input"
-                      placeholder="93720"
+                      placeholder={city?.zipExample ?? cities[0].zipExample}
                       value={form.zip}
                       onChange={(e) => handleChange('zip', e.target.value.replace(/\D/g, ''))}
                     />

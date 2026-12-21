@@ -1,4 +1,5 @@
 import { Phone, Calendar, Star, Clock, Shield } from 'lucide-react'
+import { useSectionNav, useSite } from '@/lib/site'
 
 const trustBadges = [
   { icon: Clock, text: 'Same-Day Service' },
@@ -7,9 +8,8 @@ const trustBadges = [
 ]
 
 export default function Hero() {
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const { city, place, areaList, phoneDisplay, phoneTel } = useSite()
+  const scrollTo = useSectionNav()
 
   return (
     <section
@@ -39,20 +39,29 @@ export default function Hero() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 text-orange-300 text-sm font-semibold px-4 py-2 rounded-full mb-8">
               <span className="w-2 h-2 bg-orange-400 rounded-full animate-pulse" />
-              Serving the Central Valley Since 2005
+              Serving {place}
             </div>
 
             {/* Headline */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-6">
-              Your Local{' '}
-              <span className="text-orange-400">Water Heater</span>
-              <br />
-              Heroes
+              {city ? (
+                <>
+                  <span className="text-orange-400">Water Heater</span>{' '}
+                  Repair & Replacement in {city.name}
+                </>
+              ) : (
+                <>
+                  Your Local{' '}
+                  <span className="text-orange-400">Water Heater</span>
+                  <br />
+                  Heroes
+                </>
+              )}
             </h1>
 
             {/* Subtext */}
             <p className="text-lg md:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed">
-              Installation, repair, maintenance & emergency replacement across Fresno, Clovis, Visalia & beyond.
+              Installation, repair, maintenance & emergency replacement across {areaList}.
               Tank or tankless — we fix it right, the first time.
             </p>
 
@@ -90,13 +99,13 @@ export default function Hero() {
             <div className="flex flex-col gap-1">
               <p className="text-slate-400 text-sm font-medium">Or call us directly — we answer 7 days a week</p>
               <a
-                href="tel:+16617247085"
+                href={`tel:${phoneTel}`}
                 className="flex items-center gap-3 text-white hover:text-orange-400 transition-colors group w-fit"
               >
                 <div className="w-10 h-10 bg-orange-500 group-hover:bg-orange-400 rounded-full flex items-center justify-center transition-colors shadow-lg">
                   <Phone className="w-5 h-5" />
                 </div>
-                <span className="text-2xl font-bold">(661) 724-7085</span>
+                <span className="text-2xl font-bold">{phoneDisplay}</span>
               </a>
             </div>
           </div>
@@ -108,7 +117,7 @@ export default function Hero() {
               <div className="absolute -inset-4 bg-orange-500/20 rounded-3xl blur-2xl" />
               <img
                 src="/main-logo.jpg"
-                alt="Central Valley Appliance Hero's"
+                alt="Appliance Hero's"
                 className="relative w-72 h-72 sm:w-96 sm:h-96 object-cover rounded-2xl shadow-2xl border-4 border-white/10"
               />
             </div>

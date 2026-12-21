@@ -1,11 +1,14 @@
 import { Phone, Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { cities } from '@/data/cities'
+import { useSectionNav, useSite } from '@/lib/site'
 
 const serviceLinks = [
-  'Water Heater Installation',
-  'Water Heater Repair',
-  'Water Heater Replacement',
-  'Water Heater Maintenance',
-  'Emergency Replacement',
+  { label: 'Water Heater Installation', slug: 'water-heater-installation' },
+  { label: 'Water Heater Repair', slug: 'water-heater-repair' },
+  { label: 'Water Heater Replacement', slug: 'water-heater-replacement' },
+  { label: 'Water Heater Maintenance', slug: 'water-heater-maintenance' },
+  { label: 'Emergency Replacement', slug: 'emergency-water-heater-replacement' },
 ]
 
 const quickLinks = [
@@ -17,21 +20,18 @@ const quickLinks = [
   { label: 'Contact Us', href: '#contact' },
 ]
 
-const serviceAreas = [
-  'Fresno, CA',
-  'Clovis, CA',
-  'Visalia, CA',
-  'Tulare, CA',
-  'Hanford, CA',
-  'Madera, CA',
-  'Selma, CA',
-  'Dinuba, CA',
-]
+// On city pages these go to the city's own pages instead of a section.
+const cityPageFor: Record<string, string> = {
+  '#home': '',
+  '#about': 'about/',
+  '#services': 'services/',
+  '#contact': 'contact/',
+}
 
 export default function Footer() {
-  const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const { city, base, place, phoneDisplay, phoneTel, serviceUrl } = useSite()
+  const scrollTo = useSectionNav()
+  const otherCities = cities.filter((c) => c.slug !== city?.slug)
 
   const year = new Date().getFullYear()
 
@@ -46,11 +46,11 @@ export default function Footer() {
           </div>
           <div className="flex gap-3">
             <a
-              href="tel:+16617247085"
+              href={`tel:${phoneTel}`}
               className="inline-flex items-center gap-2 bg-white text-orange-600 hover:text-orange-700 font-bold px-5 py-2.5 rounded-lg text-sm transition-all hover:shadow-lg active:scale-95"
             >
               <Phone className="w-4 h-4" />
-              (661) 724-7085
+              {phoneDisplay}
             </a>
             <button
               onClick={() => scrollTo('#booking')}
@@ -70,22 +70,21 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-4">
               <img
                 src="/main-logo.jpg"
-                alt="Central Valley Appliance Hero's"
+                alt="Appliance Hero's"
                 className="h-10 w-10 rounded-lg object-cover"
               />
               <div>
-                <span className="block text-white font-bold text-sm leading-tight">Central Valley</span>
+                <span className="block text-white font-bold text-sm leading-tight">{city ? `${city.name}, ${city.state}` : 'Your Local'}</span>
                 <span className="block text-orange-400 font-bold text-sm leading-tight">Appliance Hero's</span>
               </div>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed mb-5">
-              Your trusted local water heater installation, repair & maintenance specialists in the Central Valley.
-              Locally owned and operated since 2005.
+              Your trusted local water heater installation, repair & maintenance specialists in {place}.
             </p>
             <div className="space-y-2">
-              <a href="tel:+16617247085" className="flex items-center gap-2 text-slate-400 hover:text-orange-400 text-sm transition-colors">
+              <a href={`tel:${phoneTel}`} className="flex items-center gap-2 text-slate-400 hover:text-orange-400 text-sm transition-colors">
                 <Phone className="w-4 h-4 text-orange-500 flex-shrink-0" />
-                (661) 724-7085
+                {phoneDisplay}
               </a>
               <a href="mailto:applianceheroscv@gmail.com" className="flex items-center gap-2 text-slate-400 hover:text-orange-400 text-sm transition-colors">
                 <Mail className="w-4 h-4 text-orange-500 flex-shrink-0" />
@@ -110,13 +109,13 @@ export default function Footer() {
             <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Our Services</h4>
             <ul className="space-y-2">
               {serviceLinks.map((service) => (
-                <li key={service}>
-                  <button
-                    onClick={() => scrollTo('#services')}
+                <li key={service.slug}>
+                  <Link
+                    to={serviceUrl(service.slug)}
                     className="text-slate-500 hover:text-orange-400 text-sm transition-colors text-left"
                   >
-                    {service}
-                  </button>
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -128,12 +127,21 @@ export default function Footer() {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <button
-                    onClick={() => scrollTo(link.href)}
-                    className="text-slate-500 hover:text-orange-400 text-sm transition-colors"
-                  >
-                    {link.label}
-                  </button>
+                  {city && link.href in cityPageFor ? (
+                    <Link
+                      to={`${base}${cityPageFor[link.href]}`}
+                      className="text-slate-500 hover:text-orange-400 text-sm transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => scrollTo(link.href)}
+                      className="text-slate-500 hover:text-orange-400 text-sm transition-colors"
+                    >
+                      {link.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -143,15 +151,25 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Service Areas</h4>
             <ul className="space-y-2">
-              {serviceAreas.map((area) => (
-                <li key={area} className="text-slate-500 text-sm flex items-center gap-2">
+              {city && (
+                <li className="text-slate-500 text-sm flex items-center gap-2">
                   <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
-                  {area}
+                  <Link to={`${base}locations/`} className="hover:text-orange-400 transition-colors">
+                    {place} neighborhoods
+                  </Link>
+                </li>
+              )}
+              {otherCities.map((c) => (
+                <li key={c.slug} className="text-slate-500 text-sm flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
+                  <Link to={`/${c.slug}/`} className="hover:text-orange-400 transition-colors">
+                    {c.name}, {c.state}
+                  </Link>
                 </li>
               ))}
             </ul>
             <p className="text-slate-600 text-xs mt-4">
-              Don't see your city? Call us — we likely cover your area!
+              Don't see your neighborhood? Call us — we may still cover your area!
             </p>
           </div>
         </div>
@@ -160,7 +178,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-          <p>© {year} Central Valley Appliance Hero's. All rights reserved.</p>
+          <p>© {year} Appliance Hero's{city ? ` ${place}` : ''}. All rights reserved.</p>
           <div className="flex gap-4">
             <button className="hover:text-slate-400 transition-colors">Privacy Policy</button>
             <button className="hover:text-slate-400 transition-colors">Terms of Service</button>

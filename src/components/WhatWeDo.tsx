@@ -1,4 +1,5 @@
 import { Clock, ShieldCheck, Award, ThumbsUp, Wrench, MapPin } from 'lucide-react'
+import { fillCopy, useSectionNav, useSite } from '@/lib/site'
 
 const features = [
   {
@@ -47,14 +48,14 @@ const features = [
     bg: 'bg-blue-50',
     title: 'Local & Trusted',
     description:
-      'We\'re your neighbors — locally owned and operated in the Central Valley for over 20 years.',
+      'We focus on {place} and the neighborhoods around it, so you get help close to home.',
   },
 ]
 
 export default function WhatWeDo() {
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const site = useSite()
+  const { city, phoneDisplay, phoneTel } = site
+  const scrollTo = useSectionNav()
 
   return (
     <section id="about" className="py-20 md:py-28 bg-white">
@@ -65,7 +66,7 @@ export default function WhatWeDo() {
             Why Choose Us
           </span>
           <h2 className="section-heading">
-            The Central Valley's Most Trusted
+            {city ? `${city.name}'s Trusted` : 'Your Trusted'}
             <br />
             <span className="text-orange-500">Water Heater Team</span>
           </h2>
@@ -86,7 +87,7 @@ export default function WhatWeDo() {
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 text-lg mb-2">{title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{description}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">{fillCopy(description, site)}</p>
               </div>
             </div>
           ))}
@@ -112,8 +113,8 @@ export default function WhatWeDo() {
                 >
                   Schedule Service
                 </button>
-                <a href="tel:+16617247085" className="btn-outline-white text-base">
-                  Call (661) 724-7085
+                <a href={`tel:${phoneTel}`} className="btn-outline-white text-base">
+                  Call {phoneDisplay}
                 </a>
               </div>
             </div>

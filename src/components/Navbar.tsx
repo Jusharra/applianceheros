@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Phone, Menu, X } from 'lucide-react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useSectionNav, useSite } from '@/lib/site'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -13,9 +14,8 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
-  const isServicePage = location.pathname.startsWith('/services/')
+  const { city, base, phoneDisplay, phoneTel } = useSite()
+  const goToSection = useSectionNav()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -25,15 +25,7 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false)
-    if (isServicePage) {
-      // Navigate home then scroll to section
-      navigate('/')
-      setTimeout(() => {
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
-    } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-    }
+    goToSection(href)
   }
 
   return (
@@ -46,16 +38,16 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-18">
           {/* Logo */}
           <Link
-            to="/"
+            to={base}
             className="flex items-center gap-2.5 group"
           >
             <img
               src="/main-logo.jpg"
-              alt="Central Valley Appliance Hero's"
+              alt="Appliance Hero's"
               className="h-10 w-10 rounded-lg object-cover"
             />
             <div className="text-left">
-              <span className="block text-white font-bold text-sm leading-tight">Central Valley</span>
+              <span className="block text-white font-bold text-sm leading-tight">{city ? `${city.name}, ${city.state}` : 'Your Local'}</span>
               <span className="block text-orange-400 font-bold text-sm leading-tight">Appliance Hero's</span>
             </div>
           </Link>
@@ -75,11 +67,11 @@ export default function Navbar() {
 
           {/* Phone CTA */}
           <a
-            href="tel:+16617247085"
+            href={`tel:${phoneTel}`}
             className="hidden md:flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-all duration-200 shadow-md hover:shadow-lg"
           >
             <Phone className="w-4 h-4" />
-            (661) 724-7085
+            {phoneDisplay}
           </a>
 
           {/* Mobile menu button */}
@@ -107,11 +99,11 @@ export default function Navbar() {
               </button>
             ))}
             <a
-              href="tel:+16617247085"
+              href={`tel:${phoneTel}`}
               className="flex items-center gap-2 mt-2 bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-3 rounded-lg text-sm transition-all duration-200 justify-center"
             >
               <Phone className="w-4 h-4" />
-              Call (661) 724-7085
+              Call {phoneDisplay}
             </a>
           </nav>
         </div>

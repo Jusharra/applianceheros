@@ -42,8 +42,8 @@ export const services: ServiceData[] = [
     name: 'Water Heater Installation',
     tagline: 'New tank or tankless water heater — installed right the first time, gas or electric.',
     photo: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80',
-    metaTitle: 'Water Heater Installation in Fresno, CA | Central Valley Appliance Hero\'s',
-    metaDescription: 'Tank & tankless water heater installation in Fresno, Clovis, Visalia & the Central Valley. Gas or electric, code-compliant, licensed & insured. Call (661) 724-7085.',
+    metaTitle: 'Water Heater Installation in {place} | Appliance Hero\'s',
+    metaDescription: 'Tank & tankless water heater installation in {place}. Gas or electric, code-compliant, licensed & insured. Book online today.',
     startingAt: 999,
     issuesLabel: 'Installation Options',
     issuesHeading: 'Water Heater Installation Options We Offer',
@@ -85,7 +85,7 @@ export const services: ServiceData[] = [
     ],
     problem: {
       heading: 'The Wrong Install Costs You Twice',
-      body: 'A water heater installation looks simple until it isn\'t — an undersized tank, a miscalculated vent run, or an unlicensed gas connection can turn a routine upgrade into a safety hazard or a voided warranty. In the Central Valley, permit and code requirements add another layer that DIY installs and unlicensed handymen frequently get wrong.',
+      body: 'A water heater installation looks simple until it isn\'t — an undersized tank, a miscalculated vent run, or an unlicensed gas connection can turn a routine upgrade into a safety hazard or a voided warranty. Local permit and code requirements add another layer that DIY installs and unlicensed handymen frequently get wrong.',
       points: [
         'A miscalculated gas line or vent run is a carbon monoxide risk',
         'An undersized water heater means you\'ll run out of hot water — every day',
@@ -95,7 +95,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We install tank and tankless water heaters for homeowners, property managers, and contractors across Fresno, Clovis, Visalia, and the Central Valley.',
+      body: 'We install tank and tankless water heaters for homeowners, property managers, and contractors across {areas}.',
       audience: [
         'Homeowners replacing an aging or failed water heater',
         'Anyone upgrading from a tank to a space-saving tankless unit',
@@ -120,8 +120,8 @@ export const services: ServiceData[] = [
     name: 'Water Heater Repair',
     tagline: 'No hot water? Leaking? We diagnose and fix tank & tankless water heaters fast.',
     photo: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1920&q=80',
-    metaTitle: 'Water Heater Repair in Fresno, CA | Central Valley Appliance Hero\'s',
-    metaDescription: 'Fast water heater repair in Fresno, Clovis, Visalia & the Central Valley. No hot water, leaks, pilot light issues — same-day service. Call (661) 724-7085.',
+    metaTitle: 'Water Heater Repair in {place} | Appliance Hero\'s',
+    metaDescription: 'Fast water heater repair in {place}. No hot water, leaks, pilot light issues — same-day service. Book online today.',
     startingAt: 165,
     issuesHeading: 'Common Water Heater Repairs We Handle',
     commonIssues: [
@@ -144,7 +144,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We repair tank and tankless water heaters for households and property owners across Fresno, Clovis, Visalia, and the Central Valley.',
+      body: 'We repair tank and tankless water heaters for households and property owners across {areas}.',
       audience: [
         'Homeowners with no hot water and a house full of people waiting',
         'Anyone noticing a leak, puddle, or rust around their water heater',
@@ -169,8 +169,8 @@ export const services: ServiceData[] = [
     name: 'Water Heater Replacement',
     tagline: 'Aging unit costing more to repair than it\'s worth? Get a straightforward replacement — tank or tankless.',
     photo: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80',
-    metaTitle: 'Water Heater Replacement in Fresno, CA | Central Valley Appliance Hero\'s',
-    metaDescription: 'Water heater replacement in Fresno, Clovis, Visalia & the Central Valley. Tank or tankless, same-day scheduling, free repair-vs-replace assessment. Call (661) 724-7085.',
+    metaTitle: 'Water Heater Replacement in {place} | Appliance Hero\'s',
+    metaDescription: 'Water heater replacement in {place}. Tank or tankless, same-day scheduling, free repair-vs-replace assessment. Book online today.',
     startingAt: 999,
     issuesLabel: 'Signs You Need Replacement',
     issuesHeading: 'Signs Your Water Heater Needs Replacing',
@@ -222,7 +222,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We replace aging tank and tankless water heaters for homeowners and property managers across Fresno, Clovis, Visalia, and the Central Valley — before they fail, not just after.',
+      body: 'We replace aging tank and tankless water heaters for homeowners and property managers across {areas} — before they fail, not just after.',
       audience: [
         'Homeowners with a water heater 10+ years old that\'s still limping along',
         'Anyone who\'s paid for multiple repairs in the past year',
@@ -247,8 +247,8 @@ export const services: ServiceData[] = [
     name: 'Water Heater Maintenance',
     tagline: 'Extend the life of your water heater — residential & commercial programs available.',
     photo: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80',
-    metaTitle: 'Water Heater Maintenance in Fresno & Central Valley | Central Valley Appliance Hero\'s',
-    metaDescription: 'Professional water heater maintenance for homeowners, property managers & commercial properties in Fresno & the Central Valley. Residential $120 flat. Call (661) 724-7085.',
+    metaTitle: 'Water Heater Maintenance in {place} | Appliance Hero\'s',
+    metaDescription: 'Professional water heater maintenance for homes, rentals & commercial properties in {place}. Residential $120 flat. Book online today.',
     startingAt: 89,
     trialOffer: 'Not sure if our maintenance program is right for your properties? Let us service 1 to 5 units at no obligation — see the results firsthand before committing to a full program.',
     issuesHeading: 'What Our Maintenance Visit Covers',
@@ -290,19 +290,19 @@ export const services: ServiceData[] = [
     ],
     problem: {
       heading: 'An Unmaintained Water Heater Costs You More Every Month',
-      body: 'Most homeowners and property managers don\'t think about their water heaters until they fail — and by then, the damage is done. Sediment buildup, corroded anode rods, and worn pressure valves don\'t just shorten the life of a unit; they drive up energy bills and increase the risk of leaks or complete failure. In the Central Valley\'s hard water conditions, water heaters degrade faster than average.',
+      body: 'Most homeowners and property managers don\'t think about their water heaters until they fail — and by then, the damage is done. Sediment buildup, corroded anode rods, and worn pressure valves don\'t just shorten the life of a unit; they drive up energy bills and increase the risk of leaks or complete failure. Where water is hard, sediment builds up even faster.',
       points: [
         'Sediment buildup can reduce water heater efficiency by 25–50%, driving up gas or electricity costs',
         'A corroded anode rod is the #1 cause of premature tank failure — replacement is a fraction of the cost of a new unit',
         'For property managers, one emergency water heater failure and tenant claim can cost thousands',
-        'Hard water in the Central Valley accelerates scale buildup — making routine maintenance essential',
+        'Hard water accelerates scale buildup — making routine maintenance essential',
       ],
     },
     whoItsFor: {
       heading: 'Who This Service Is For',
       body: 'Our water heater maintenance program is built for homeowners who want to protect their investment, and property managers who need a scalable, cost-effective solution across multiple units.',
       audience: [
-        'Homeowners in Fresno, Clovis, Visalia & surrounding cities',
+        'Homeowners in {areas}',
         'Residential property managers and landlords with multiple units',
         'Commercial property owners — offices, retail, mixed-use',
         'Anyone who hasn\'t had their water heater serviced in the last 12 months',
@@ -328,8 +328,8 @@ export const services: ServiceData[] = [
     name: 'Emergency Water Heater Replacement',
     tagline: 'Water heater dead or flooding? Same-day replacement to get your hot water back today.',
     photo: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80',
-    metaTitle: 'Emergency Water Heater Replacement in Fresno, CA | Central Valley Appliance Hero\'s',
-    metaDescription: 'Water heater leaking or completely dead? Same-day emergency water heater replacement in Fresno, Clovis, Visalia & the Central Valley. Call (661) 724-7085.',
+    metaTitle: 'Emergency Water Heater Replacement in {place} | Appliance Hero\'s',
+    metaDescription: 'Water heater leaking or completely dead? Same-day emergency water heater replacement in {place}. Book online today.',
     startingAt: 1399,
     issuesHeading: 'When You Need Emergency Replacement',
     commonIssues: [
@@ -352,7 +352,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We provide same-day emergency water heater replacement for homeowners, property managers, and businesses across the Central Valley.',
+      body: 'We provide same-day emergency water heater replacement for homeowners, property managers, and businesses across {areas}.',
       audience: [
         'Homeowners with an actively leaking or ruptured water heater',
         'Property managers with a tenant emergency that can\'t wait',

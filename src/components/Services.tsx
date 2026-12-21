@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useSectionNav, useSite } from '@/lib/site'
 
 const services: { slug: string; emoji: string; name: string; description: string; issues: string[]; startingAt: number }[] = [
   { slug: 'water-heater-installation', emoji: '🔧', name: 'Water Heater Installation', description: 'New tank or tankless install — gas or electric, code-compliant, and done right the first time.', issues: ['Tank & tankless', 'Gas & electric', 'Old unit haul-away', 'Code-compliant'], startingAt: 999 },
@@ -10,9 +11,8 @@ const services: { slug: string; emoji: string; name: string; description: string
 ]
 
 export default function Services() {
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const { city, phoneDisplay, phoneTel, serviceUrl } = useSite()
+  const scrollTo = useSectionNav()
 
   return (
     <section id="services" className="py-20 md:py-28 bg-slate-50">
@@ -25,7 +25,7 @@ export default function Services() {
           <h2 className="section-heading">
             Complete Water Heater Service
             <br />
-            <span className="text-orange-500">For Every Central Valley Home</span>
+            <span className="text-orange-500">For Every {city ? `${city.name} ` : ''}Home</span>
           </h2>
           <p className="section-subheading">
             Installation, repair, maintenance, and emergency replacement — tank or tankless, gas or electric.
@@ -66,7 +66,7 @@ export default function Services() {
                   <span className="text-lg font-black text-brand-blue">${service.startingAt.toLocaleString()}</span>
                 </div>
                 <Link
-                  to={`/services/${service.slug}`}
+                  to={serviceUrl(service.slug)}
                   className="w-full flex items-center justify-center gap-1.5 bg-brand-blue hover:bg-brand-blue-light text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition-all duration-200 group-hover:bg-orange-500"
                 >
                   Learn More
@@ -88,8 +88,8 @@ export default function Services() {
             >
               Get a Free Estimate
             </button>
-            <a href="tel:+16617247085" className="btn-outline-orange">
-              Call (661) 724-7085
+            <a href={`tel:${phoneTel}`} className="btn-outline-orange">
+              Call {phoneDisplay}
             </a>
           </div>
         </div>

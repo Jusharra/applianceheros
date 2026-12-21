@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Phone, Mail, MapPin, Clock, Send, Loader2, MessageSquare } from 'lucide-react'
 import { toast } from 'sonner'
 import { submitMessage } from '@/lib/webhooks'
+import { cities } from '@/data/cities'
+import { useSectionNav, useSite, type SiteContext } from '@/lib/site'
 
-const contactInfo = [
+const getContactInfo = ({ city, place, phoneDisplay, phoneTel }: SiteContext) => [
   {
     icon: Phone,
     label: 'Call or Text',
-    value: '(661) 724-7085',
+    value: phoneDisplay,
     subvalue: 'Mon–Sat 7am–7pm · Sun 9am–5pm',
-    href: 'tel:+16617247085',
+    href: `tel:${phoneTel}`,
     cta: 'Call Now',
   },
   {
@@ -23,8 +25,8 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Service Area',
-    value: 'Central Valley, CA',
-    subvalue: 'Fresno · Clovis · Visalia · Tulare · Hanford · Madera',
+    value: place,
+    subvalue: city ? city.areas.slice(0, 4).join(' · ') : cities.map((c) => `${c.name}, ${c.state}`).join(' · '),
     href: null,
     cta: null,
   },
@@ -39,6 +41,10 @@ const contactInfo = [
 ]
 
 export default function Contact() {
+  const site = useSite()
+  const { city, place, phoneDisplay, phoneTel } = site
+  const contactInfo = getContactInfo(site)
+  const serviceAreas = city ? city.areas : cities.map((c) => `${c.name}, ${c.state}`)
   const [form, setForm] = useState({ name: '', phone: '', message: '' })
   const [submitting, setSubmitting] = useState(false)
   const [sent, setSent] = useState(false)
@@ -55,15 +61,13 @@ export default function Contact() {
       setSent(true)
       toast.success('Message sent! We\'ll get back to you shortly.')
     } catch {
-      toast.error('Something went wrong. Please call us at (661) 724-7085.')
+      toast.error(`Something went wrong. Please call us at ${phoneDisplay}.`)
     } finally {
       setSubmitting(false)
     }
   }
 
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const scrollTo = useSectionNav()
 
   return (
     <section
@@ -149,7 +153,7 @@ export default function Contact() {
                       <input
                         type="tel"
                         className="form-input bg-slate-700 border-slate-600 text-white placeholder-slate-400 focus:border-orange-500"
-                        placeholder="(661) 724-7085"
+                        placeholder={phoneDisplay}
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       />
@@ -190,17 +194,17 @@ export default function Contact() {
             >
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
                 <div className="text-5xl mb-4">📍</div>
-                <h3 className="text-white font-bold text-xl mb-2">Central Valley, CA</h3>
+                <h3 className="text-white font-bold text-xl mb-2">{place}</h3>
                 <p className="text-slate-400 text-sm mb-4 max-w-xs">
-                  Proudly serving Fresno, Clovis, Visalia, Tulare, Hanford, Madera, and surrounding areas.
+                  Proudly serving {site.areaList}.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
-                  {['Fresno', 'Clovis', 'Visalia', 'Tulare', 'Hanford', 'Madera'].map((city) => (
+                  {serviceAreas.map((area) => (
                     <span
-                      key={city}
+                      key={area}
                       className="bg-orange-500/20 border border-orange-500/30 text-orange-300 text-xs px-3 py-1 rounded-full"
                     >
-                      {city}
+                      {area}
                     </span>
                   ))}
                 </div>
@@ -214,11 +218,11 @@ export default function Contact() {
                 Leaking or no hot water? Call us right now — we offer same-day service and our technicians are standing by.
               </p>
               <a
-                href="tel:+16617247085"
+                href={`tel:${phoneTel}`}
                 className="inline-flex items-center gap-2 bg-white text-orange-600 hover:text-orange-700 font-black text-lg px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-lg active:scale-95"
               >
                 <Phone className="w-5 h-5" />
-                (661) 724-7085
+                {phoneDisplay}
               </a>
               <p className="text-orange-200 text-xs mt-3">Available 7 days a week</p>
             </div>

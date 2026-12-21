@@ -1,42 +1,25 @@
-import { useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { Phone, Calendar, CheckCircle, AlertTriangle, Users, Star, ArrowRight, Droplets } from 'lucide-react'
 import { getServiceBySlug, services } from '../data/services'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import FaqSection from '../components/FaqSection'
+import CityLinks from '../components/CityLinks'
+import NotFound from './NotFound'
+import { serviceFaqs } from '../data/cities'
+import { fillCopy, useSectionNav, useSite } from '../lib/site'
 
 export default function ServicePage() {
   const { slug } = useParams<{ slug: string }>()
-  const navigate = useNavigate()
-  const service = slug ? getServiceBySlug(slug) : undefined
+  const site = useSite()
+  const { city, base, areaList, phoneDisplay, phoneTel, serviceUrl } = site
+  const goToSection = useSectionNav()
+  const found = slug ? getServiceBySlug(slug) : undefined
 
-  useEffect(() => {
-    if (!service) return
-    // SEO: update document title and meta description
-    document.title = service.metaTitle
-    let metaDesc = document.querySelector('meta[name="description"]')
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta')
-      metaDesc.setAttribute('name', 'description')
-      document.head.appendChild(metaDesc)
-    }
-    metaDesc.setAttribute('content', service.metaDescription)
-    // Scroll to top on page load
-    window.scrollTo(0, 0)
-    return () => {
-      document.title = "Central Valley Appliance Hero's | Fresno Water Heater Installation & Repair"
-      metaDesc?.setAttribute('content', 'Water heater installation, repair & maintenance in Fresno, Clovis, Visalia & the Central Valley. Same-day service, upfront pricing, 90-day warranty.')
-    }
-  }, [service])
+  if (!found) return <NotFound />
 
-  if (!service) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-xl font-semibold text-slate-700">Service not found.</p>
-        <Link to="/" className="text-orange-500 hover:underline">← Back to home</Link>
-      </div>
-    )
-  }
+  const service = fillCopy(found, site)
+  const localNote = city?.serviceNotes[service.slug]
 
   return (
     <div className="font-sans antialiased">
@@ -54,9 +37,13 @@ export default function ServicePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-14 w-full">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-slate-400 mb-5">
-            <Link to="/" className="hover:text-orange-400 transition-colors">Home</Link>
+            <Link to={base} className="hover:text-orange-400 transition-colors">{city ? city.name : 'Home'}</Link>
             <span>/</span>
-            <Link to="/#services" className="hover:text-orange-400 transition-colors">Services</Link>
+            {city ? (
+              <Link to={`${base}services/`} className="hover:text-orange-400 transition-colors">Services</Link>
+            ) : (
+              <button onClick={() => goToSection('#services')} className="hover:text-orange-400 transition-colors">Services</button>
+            )}
             <span>/</span>
             <span className="text-white">{service.name}</span>
           </nav>
@@ -67,25 +54,25 @@ export default function ServicePage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
-            {service.name}
+            {service.name}{city ? ` in ${city.name}` : ''}
           </h1>
           <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-8">{service.tagline}</p>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <a
-              href="/#booking"
-              onClick={(e) => { e.preventDefault(); navigate('/'); setTimeout(() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' }), 100) }}
+              href={`${base}#booking`}
+              onClick={(e) => { e.preventDefault(); goToSection('#booking') }}
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-4 rounded-xl text-base transition-all duration-200 shadow-xl active:scale-95"
             >
               <Calendar className="w-5 h-5" />
               Book This Service
             </a>
             <a
-              href="tel:+16617247085"
+              href={`tel:${phoneTel}`}
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold px-7 py-4 rounded-xl text-base transition-all duration-200 active:scale-95"
             >
               <Phone className="w-5 h-5" />
-              (661) 724-7085
+              {phoneDisplay}
             </a>
           </div>
 
@@ -142,7 +129,7 @@ export default function ServicePage() {
                   <p className="text-slate-300 leading-relaxed text-sm">{service.trialOffer}</p>
                 </div>
                 <a
-                  href="tel:+16617247085"
+                  href={`tel:${phoneTel}`}
                   className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 shadow-lg active:scale-95 whitespace-nowrap"
                 >
                   <Phone className="w-4 h-4" />
@@ -154,7 +141,7 @@ export default function ServicePage() {
         </section>
       ) : (
         <div className="bg-orange-500 text-white text-center py-3 px-4 font-semibold text-sm md:text-base">
-          {service.name} starting at <strong>${service.startingAt}</strong> — Call <a href="tel:+16617247085" className="underline">(661) 724-7085</a> for a free estimate
+          {service.name} starting at <strong>${service.startingAt}</strong> — Call <a href={`tel:${phoneTel}`} className="underline">{phoneDisplay}</a> for a free estimate
         </div>
       )}
 
@@ -178,6 +165,20 @@ export default function ServicePage() {
           </div>
         </div>
       </section>
+
+      {/* ── Local details (city pages only) ── */}
+      {city && localNote && (
+        <section className="pb-16 md:pb-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 md:p-8">
+              <h2 className="text-2xl font-black text-slate-900 leading-tight mb-3">
+                {service.name} in {city.name}: What to Know
+              </h2>
+              <p className="text-slate-600 text-lg leading-relaxed">{localNote}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Who It's For ── */}
       <section className="py-16 md:py-24 bg-slate-50">
@@ -226,16 +227,16 @@ export default function ServicePage() {
             <p className="text-slate-300 mb-5 text-lg">Ready to get your hot water back?</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="/#booking"
-                onClick={(e) => { e.preventDefault(); navigate('/'); setTimeout(() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' }), 100) }}
+                href={`${base}#booking`}
+                onClick={(e) => { e.preventDefault(); goToSection('#booking') }}
                 className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-xl active:scale-95"
               >
                 <Calendar className="w-5 h-5" />
                 Schedule Service
               </a>
-              <a href="tel:+16617247085" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 active:scale-95">
+              <a href={`tel:${phoneTel}`} className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 active:scale-95">
                 <Phone className="w-5 h-5" />
-                Call (661) 724-7085
+                Call {phoneDisplay}
               </a>
             </div>
           </div>
@@ -276,6 +277,10 @@ export default function ServicePage() {
         </div>
       </section>
 
+      <FaqSection heading={`${service.name} Questions`} faqs={fillCopy(serviceFaqs[service.slug] ?? [], site)} />
+
+      {!city && <CityLinks serviceSlug={service.slug} serviceName={service.name} />}
+
       {/* ── Other Services ── */}
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -286,7 +291,7 @@ export default function ServicePage() {
               .map((s) => (
                 <Link
                   key={s.slug}
-                  to={`/services/${s.slug}`}
+                  to={serviceUrl(s.slug)}
                   className="flex items-center gap-1.5 bg-white border border-slate-200 hover:border-orange-400 hover:text-orange-600 text-slate-700 text-sm font-medium px-4 py-2 rounded-full transition-colors duration-200"
                 >
                   {s.name}
@@ -304,20 +309,20 @@ export default function ServicePage() {
             Ready to Book Your {service.name}?
           </h2>
           <p className="text-orange-100 mb-6 text-lg">
-            Call us or book online — we serve Fresno, Clovis, Visalia & all of the Central Valley.
+            Call us or book online — we serve {areaList}.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="/#booking"
-              onClick={(e) => { e.preventDefault(); navigate('/'); setTimeout(() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' }), 100) }}
+              href={`${base}#booking`}
+              onClick={(e) => { e.preventDefault(); goToSection('#booking') }}
               className="inline-flex items-center justify-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-lg active:scale-95"
             >
               <Calendar className="w-5 h-5" />
               Book Online
             </a>
-            <a href="tel:+16617247085" className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 border-2 border-white/30 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 active:scale-95">
+            <a href={`tel:${phoneTel}`} className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 border-2 border-white/30 text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 active:scale-95">
               <Phone className="w-5 h-5" />
-              (661) 724-7085
+              {phoneDisplay}
             </a>
           </div>
         </div>
