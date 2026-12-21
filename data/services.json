@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "water-heater-repair-replacement",
+    "category": "water-heater",
+    "live": true,
+    "name": "Water Heater Repair & Replacement",
+    "primaryKeyword": "water heater repair near me",
+    "secondaryKeywords": [
+      "water heater replacement",
+      "no hot water repair",
+      "water heater leaking",
+      "emergency water heater replacement"
+    ],
+    "eyebrow": "WATER HEATER REPAIR & REPLACEMENT \u2014 AVAILABLE NOW IN {cityNameUpper}",
+    "h1": "Water Heater Repair & Replacement in <em>{cityName}</em>",
+    "metaTitle": "Water Heater Repair & Replacement in {cityFull} | {listingName}",
+    "metaDescription": "No hot water or a leaking tank in {cityFull}? {listingName} sends a licensed local pro for water heater repair and replacement. Tank or tankless, gas or electric. Call now.",
+    "intro": "No hot water, a leak, a pilot that will not stay lit, or a unit that is simply worn out \u2014 {listingName} sends a licensed local pro to your address in {cityName} to fix it or replace it, with the price confirmed before work starts.",
+    "benefits": [
+      "Diagnosis of no hot water, leaks, pilot light and heating element problems",
+      "Straight advice on repair versus replacement \u2014 no pressure to replace",
+      "Replacement of tank and tankless units, gas or electric, often the same day",
+      "Old unit removal and haul-away handled by the pro",
+      "Price confirmed before anyone is sent"
+    ],
+    "risk": "Don't like the price? You pay nothing.",
+    "callCta": "Call \u2014 Water Heater Help Now",
+    "requestValue": "Water Heater Repair & Replacement",
+    "faq": [
+      {
+        "q": "Should I repair or replace my water heater?",
+        "a": "If the unit is under about 8 years old and the problem is a part like a thermostat, element or pilot assembly, repair is usually the better value. If it is leaking from the tank body, rusting, or past 10 to 12 years old, replacement usually makes more sense. The pro we send will tell you honestly."
+      },
+      {
+        "q": "Can my water heater be replaced the same day in {cityName}?",
+        "a": "In most cases, yes. Call early, and tell us whether your unit is tank or tankless and gas or electric so the right replacement can be ready."
+      },
+      {
+        "q": "What causes no hot water?",
+        "a": "The most common causes are a failed heating element or thermostat on an electric unit, a pilot or ignition problem on a gas unit, or a tripped breaker. A pro can usually pinpoint it in one visit."
+      },
+      {
+        "q": "My water heater is leaking. What should I do first?",
+        "a": "Turn off the power or gas to the unit and close the cold water valve above it, then call us. If the leak is from the tank body, the tank has failed and needs to be replaced."
+      }
+    ],
+    "icon": "heater"
+  },
+  {
+    "slug": "water-heater-installation",
+    "category": "water-heater",
+    "live": true,
+    "name": "Water Heater Installation",
+    "primaryKeyword": "water heater installation near me",
+    "secondaryKeywords": [
+      "tankless water heater installation",
+      "new water heater install",
+      "tank to tankless conversion"
+    ],
+    "eyebrow": "WATER HEATER INSTALLATION IN {cityNameUpper}",
+    "h1": "Water Heater Installation in <em>{cityName}</em>",
+    "metaTitle": "Water Heater Installation in {cityFull} | Tank & Tankless | {listingName}",
+    "metaDescription": "Tank or tankless water heater installation in {cityFull}. Gas or electric, sized to your home, with old unit removal. Call {listingName} for a quote.",
+    "intro": "Putting in a new water heater, upgrading to tankless, or switching fuel types? {listingName} connects you with a licensed local installer in {cityName} who sizes it right and installs it to code.",
+    "benefits": [
+      "Tank and tankless installation, gas or electric",
+      "Right-sized unit recommended for your household",
+      "Venting, gas line and electrical needs checked before the install",
+      "Old unit removal and haul-away",
+      "Price confirmed before anyone is sent"
+    ],
+    "risk": "Don't like the price? You pay nothing.",
+    "callCta": "Call \u2014 Get an Install Quote",
+    "requestValue": "Water Heater Installation",
+    "faq": [
+      {
+        "q": "Can I switch from a tank to a tankless water heater?",
+        "a": "Usually yes. A tankless unit may need a larger gas line, new venting or an electrical upgrade, and the installer will check all of these before quoting."
+      },
+      {
+        "q": "How long does a water heater installation take?",
+        "a": "A standard tank swap usually takes a few hours. Tankless conversions and fuel changes take longer."
+      },
+      {
+        "q": "Does installation include removing my old water heater?",
+        "a": "Yes. Your installer removes and hauls away the old unit."
+      }
+    ],
+    "icon": "flame"
+  },
+  {
+    "slug": "water-heater-maintenance",
+    "category": "water-heater",
+    "live": true,
+    "name": "Water Heater Maintenance & Flush",
+    "primaryKeyword": "water heater maintenance near me",
+    "secondaryKeywords": [
+      "water heater flush",
+      "tankless water heater descaling",
+      "anode rod replacement"
+    ],
+    "eyebrow": "WATER HEATER MAINTENANCE IN {cityNameUpper}",
+    "h1": "Water Heater Maintenance in <em>{cityName}</em>",
+    "metaTitle": "Water Heater Maintenance & Flush in {cityFull} | {listingName}",
+    "metaDescription": "Water heater flush and maintenance in {cityFull}. Sediment flush, anode rod check and safety valve test from a licensed local pro. Call {listingName}.",
+    "intro": "A yearly flush and inspection keeps a water heater running efficiently and helps it last longer. {listingName} sends a licensed local pro to service your unit in {cityName}.",
+    "benefits": [
+      "Sediment flush to restore heating efficiency",
+      "Anode rod inspection",
+      "Pressure relief valve test",
+      "Thermostat and visual leak check",
+      "Written service note for your records"
+    ],
+    "risk": "Don't like the price? You pay nothing.",
+    "callCta": "Call \u2014 Book Maintenance",
+    "requestValue": "Water Heater Maintenance & Flush",
+    "faq": [
+      {
+        "q": "How often should a water heater be flushed?",
+        "a": "About once a year is common guidance, and more often in areas with hard water."
+      },
+      {
+        "q": "Can maintenance prevent a water heater from failing?",
+        "a": "It cannot make an old tank last forever, but flushing and replacing a worn anode rod can add years to a tank."
+      },
+      {
+        "q": "Do you service tankless water heaters?",
+        "a": "Yes. Tankless units are descaled and checked on a similar schedule."
+      }
+    ],
+    "icon": "drop"
+  }
+]

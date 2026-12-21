@@ -1,0 +1,124 @@
+{
+  "siteUrl": "https://applianceheros.netlify.app",
+  "brandName": "Appliance Heros",
+  "logoMain": "Appliance ",
+  "logoAccent": "Heros",
+  "tagline": "Hot water, fast.",
+  "leadWebhookUrl": "",
+  "trustBadges": [
+    "Price Confirmed Before Work Starts",
+    "Licensed, Insured Local Pros",
+    "Same-Day Help in Most Cases"
+  ],
+  "formFields": [
+    {
+      "name": "Water Heater Type",
+      "label": "Water heater type",
+      "type": "select",
+      "placeholder": "Not sure",
+      "options": [
+        "Tank",
+        "Tankless"
+      ]
+    },
+    {
+      "name": "Fuel Type",
+      "label": "Fuel type",
+      "type": "select",
+      "placeholder": "Not sure",
+      "options": [
+        "Gas",
+        "Electric"
+      ]
+    }
+  ],
+  "copy": {
+    "cityTitle": "Water Heater Repair & Replacement in {cityFull} | {listingName}",
+    "cityMetaDescription": "No hot water or a leaking tank in {cityFull}? {listingName} sends a licensed local pro for water heater repair, replacement and installation. Call now for same-day help.",
+    "schemaDescription": "Water heater repair, replacement and installation in {cityFull}. Tank and tankless, gas and electric.",
+    "statusBar": "SERVICE LINE OPEN — {cityFullUpper}",
+    "heroEyebrow": "WATER HEATER REPAIR &amp; REPLACEMENT • {cityFullUpper}",
+    "heroH1": "No hot water?<br>We'll get it <em>back on.</em>",
+    "heroText": "One call gets a licensed local pro headed your way for water heater repair or replacement in {cityFull}. Tank or tankless, gas or electric.",
+    "heroCallCta": "Call Now — Same-Day Help",
+    "formEyebrow": "WATER HEATER HELP",
+    "formTitle": "Get a Water Heater Quote",
+    "formSub": "Tell us what's going on in {cityName} — we text back a price and arrival time.",
+    "formButton": "Request a Quote",
+    "offersHeading": "What we handle in {cityName}",
+    "howHeading": "Three steps, no runaround",
+    "servicesMeta": "Water heater repair, replacement, installation and maintenance in {cityFull}. Pick what you need and call {listingName}.",
+    "servicesEyebrow": "{cityNameUpper} WATER HEATER SERVICES",
+    "servicesH1": "Water Heater Help, <em>Same Day</em> in {cityName}",
+    "servicesText": "Pick the service you need — we'll send a licensed local pro.",
+    "aboutH1": "One call, <em>no runaround.</em>",
+    "aboutText": "How {listingName} gets a licensed local pro to your door — with the price confirmed before any work starts.",
+    "aboutBody": [
+      {
+        "heading": "What we actually do",
+        "text": "{brandName} isn't a plumbing shop, and we don't send our own trucks. We're the single number you call in {cityName} when your water heater quits, leaks or needs replacing. When you call, we connect you with a vetted, independently owned local plumbing pro who does the actual work, and we stay on your side the whole time: one number, one price confirmed upfront, one point of contact if anything needs to be sorted out."
+      },
+      {
+        "heading": "Repair or replace — an honest answer",
+        "text": "Most water heaters last 8 to 12 years. A pilot light or a heating element is often a quick repair; a tank that is leaking at the seams or is well past 10 years old usually is not worth repairing. Tell us what you are seeing and the pro we send will give you a straight recommendation before any work starts."
+      }
+    ],
+    "homeTitle": "Appliance Heros — Water Heater Repair & Replacement Near You",
+    "homeMeta": "Appliance Heros connects you with licensed local pros for water heater repair, replacement and installation. Pick your city to get started.",
+    "homeEyebrow": "LOCAL WATER HEATER PROS",
+    "homeH1": "Water Heater Repair <em>&amp; Replacement.</em><span class=\"h1-sub\">Licensed local pros, one phone call</span>",
+    "homeText": "Appliance Heros connects you with licensed local pros for water heater repair, replacement and installation. Tell us what you need below, or pick your city."
+  },
+  "howItWorks": [
+    {
+      "title": "Tell us what's wrong",
+      "text": "Call or fill out the form with your address in {cityName} and what the water heater is doing."
+    },
+    {
+      "title": "We send a local pro",
+      "text": "You get matched with a vetted, independent plumbing pro already near you in {cityName}."
+    },
+    {
+      "title": "Hot water is back",
+      "text": "Your price is confirmed before work starts. No surprise fees."
+    }
+  ],
+  "offers": [
+    {
+      "id": "water-heater",
+      "ticketNo": "01",
+      "label": "WATER HEATER",
+      "icon": "heater",
+      "categoryName": "Water Heater Repair, Replacement & Installation",
+      "title": "Water Heater Repair & Replacement Near Me",
+      "promise": "Repair, replacement and installation for tank and tankless water heaters in {cityName}. No hot water, a leaking tank or an old unit — one call handles it.",
+      "stack": [
+        "Licensed local pros sent to your address",
+        "Tank or tankless, gas or electric",
+        "Honest repair-or-replace advice before work starts",
+        "Price confirmed before anyone is sent"
+      ],
+      "risk": "Don't like the price? You pay nothing.",
+      "callCta": "Call — Same-Day Help",
+      "requestValue": "Water Heater Repair & Replacement"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who do I call when my water heater stops working?",
+      "a": "Call {listingName}. We send a licensed local plumbing pro in {cityName} to diagnose the problem and tell you whether a repair or a replacement makes more sense."
+    },
+    {
+      "q": "Is it better to repair or replace my water heater?",
+      "a": "A newer unit with a failed part, such as a thermostat, heating element or pilot assembly, is usually worth repairing. A tank that is leaking from the body or is past 10 to 12 years old usually should be replaced. The pro we send will give you an honest recommendation first."
+    },
+    {
+      "q": "Can you replace a water heater the same day in {cityName}?",
+      "a": "In most cases, yes. Call early in the day and tell us the type and fuel of your unit so the right replacement can be ready."
+    },
+    {
+      "q": "What should I do if my water heater is leaking?",
+      "a": "Turn off the power or gas to the unit and shut the cold water supply valve to it, then call us. A leak from the tank body means the tank has failed and will need replacing."
+    }
+  ]
+}
