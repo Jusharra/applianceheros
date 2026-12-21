@@ -6,8 +6,8 @@ Zero-dependency static site generator (same structure as the Curbside Auto repo)
 ## Add a city
 1. Copy a city entry in `data/cities.json` (slug like `savannah-ga`).
 2. Set the city's own tracking number: `phoneDisplay` + `phoneTel` (E.164, e.g. `+19125550123`).
-3. Set `live: true` and `categoriesConfirmed: { "water-heater": true }` once a partner is confirmed.
-4. Push. Netlify runs `node build.js`. A city with no phone number or no confirmed partner is never published.
+3. Set `live: true` to publish the city. Set `categoriesConfirmed: { "water-heater": true }` once a partner is confirmed.
+4. Push. Netlify runs `node build.js`. A placeholder phone number or unconfirmed partner prints a warning but does not block publishing.
 
 Preview every city locally (noindex, not for publishing): `node build.js --preview`
 

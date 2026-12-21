@@ -38,20 +38,25 @@ function writePage(dir, html) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
-// A city must not go publicly live with any service category lacking
-// confirmed provider coverage. Required categories are derived from LIVE
-// services only, so a draft category with zero live services can't block
-// every city from publishing.
+// A city is published when it is marked live. A missing or placeholder phone
+// number, or unconfirmed partner coverage, prints a warning but never blocks.
 function requiredCategories(liveServices) {
   return [...new Set(liveServices.map(s => s.category))];
 }
 
-function passesGate(city, required) {
-  if (PREVIEW) return true;                 // preview build: every city, noindex, not for publishing
-  if (!city.live) return false;
-  if (!city.phoneTel || !city.phoneDisplay) return false;   // never publish a city without its own tracking number
+function passesGate(city) {
+  return PREVIEW || city.live === true;     // preview build: every city, noindex
+}
+
+// 555-01xx numbers are reserved for fiction: they never connect to anyone.
+function launchWarnings(city, required) {
   const confirmed = city.categoriesConfirmed || {};
-  return required.every(cat => confirmed[cat] === true);
+  const missing = required.filter(cat => confirmed[cat] !== true);
+  const out = [];
+  if (!city.phoneTel || !city.phoneDisplay) out.push('no phone number set');
+  else if (/55501\d\d$/.test(city.phoneTel)) out.push('using a placeholder phone number');
+  if (missing.length) out.push(`partner not confirmed for: ${missing.join(', ')}`);
+  return out;
 }
 
 function build() {
@@ -65,14 +70,10 @@ function build() {
   if (PREVIEW) site.__preview = true;
   LEAD_HOOK = site.leadWebhookUrl || '';
 
-  const publiclyLiveCities = cities.filter(c => passesGate(c, required));
+  const publiclyLiveCities = cities.filter(passesGate);
 
-  const gatedOut = cities.filter(c => c.live && !passesGate(c, required));
-  for (const city of gatedOut) {
-    const confirmed = city.categoriesConfirmed || {};
-    const missing = required.filter(cat => confirmed[cat] !== true);
-    const why = (!city.phoneTel || !city.phoneDisplay) ? 'no tracking phone number set' : `missing confirmed coverage for: ${missing.join(', ')}`;
-    console.error(`  ⚠ ${city.cityName}, ${city.stateAbbr} is marked live but ${why} — excluded from build.`);
+  for (const city of publiclyLiveCities) {
+    for (const w of launchWarnings(city, required)) console.warn(`  ⚠ ${city.cityName}, ${city.stateAbbr}: ${w}`);
   }
 
   // Clean dist/
@@ -116,7 +117,7 @@ function build() {
   }
 
   if (builtCities === 0) {
-    console.error('BUILD FAILED: no cities passed the live + categoriesConfirmed gate. Nothing published.');
+    console.error('BUILD FAILED: no city is marked live in data/cities.json. Nothing published.');
     process.exit(1);
   }
 
