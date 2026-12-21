@@ -1,9 +1,11 @@
 [build]
-  command = "node build.js"
+  command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [[redirects]]
-  from = "/terms-and-conditions"
-  to = "/terms"
-  status = 301
-  force = true
+  from = "/*"
+  to = "/index.html"
+  status = 200
