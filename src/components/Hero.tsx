@@ -1,10 +1,9 @@
-import { Phone, Calendar, Star, Clock, Shield } from 'lucide-react'
+import { Phone, Calendar, Clock, Shield } from 'lucide-react'
 import { useSectionNav, useSite } from '@/lib/site'
 
 const trustBadges = [
   { icon: Clock, text: 'Same-Day Service' },
-  { icon: Shield, text: 'Licensed & Insured' },
-  { icon: Star, text: '5-Star Rated' },
+  { icon: Shield, text: 'We connect you with licensed local plumbers' },
 ]
 
 export default function Hero() {
@@ -62,7 +61,7 @@ export default function Hero() {
             {/* Subtext */}
             <p className="text-lg md:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed">
               Installation, repair, maintenance & emergency replacement across {areaList}.
-              Tank or tankless — we fix it right, the first time.
+              Tank or tankless, we help you get your hot water back.
             </p>
 
             {/* Trust badges */}
@@ -128,9 +127,9 @@ export default function Hero() {
         {/* Stats bar */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
           {[
-            { value: '2,500+', label: 'Water Heaters Serviced' },
-            { value: '20+', label: 'Years Experience' },
-            { value: '4.9★', label: 'Average Rating' },
+            { value: 'Licensed', label: 'Local Plumbers' },
+            { value: 'Upfront', label: 'Pricing' },
+            { value: '7 Days', label: 'A Week' },
             { value: '90 Days', label: 'Parts Warranty' },
           ].map((stat) => (
             <div key={stat.label} className="bg-white/5 backdrop-blur-sm px-6 py-5 text-center">

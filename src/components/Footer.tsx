@@ -79,7 +79,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed mb-5">
-              Your trusted local water heater installation, repair & maintenance specialists in {place}.
+              We connect you with licensed local plumbers for water heater installation, repair and maintenance in {place}.
             </p>
             <div className="space-y-2">
               <a href={`tel:${phoneTel}`} className="flex items-center gap-2 text-slate-400 hover:text-orange-400 text-sm transition-colors">
@@ -93,7 +93,7 @@ export default function Footer() {
             </div>
             {/* Badges */}
             <div className="flex gap-2 mt-5 flex-wrap">
-              {['Licensed', 'Insured', 'BBB A+'].map((badge) => (
+              {['Licensed local plumbers', 'Upfront pricing'].map((badge) => (
                 <span
                   key={badge}
                   className="bg-slate-800 border border-slate-700 text-slate-400 text-xs px-2.5 py-1 rounded-full"

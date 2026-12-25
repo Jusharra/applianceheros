@@ -215,7 +215,7 @@ export default function Contact() {
             <div className="bg-orange-500 rounded-xl p-6 text-center">
               <h3 className="text-white font-black text-xl mb-2">Water Heater Emergency?</h3>
               <p className="text-orange-100 text-sm mb-4">
-                Leaking or no hot water? Call us right now — we offer same-day service and our technicians are standing by.
+                Leaking or no hot water? Call us right now — we connect you with licensed local plumbers, with same-day service available.
               </p>
               <a
                 href={`tel:${phoneTel}`}

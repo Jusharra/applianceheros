@@ -8,15 +8,15 @@ const features = [
     bg: 'bg-orange-50',
     title: 'Same-Day Service',
     description:
-      'Life doesn\'t wait — neither do we. Call before noon and we\'ll have a technician at your door today.',
+      'Life doesn\'t wait — neither do we. Call before noon and we\'ll work to get a licensed local plumber to your door today.',
   },
   {
     icon: ShieldCheck,
     color: 'text-brand-blue',
     bg: 'bg-blue-50',
-    title: 'Licensed & Insured',
+    title: 'Licensed Local Plumbers',
     description:
-      'Every technician is fully licensed, background-checked, and insured. Your home and family are in safe hands.',
+      'We connect you with licensed local plumbers. We vet every plumber we work with, and we never send anyone without a license.',
   },
   {
     icon: Award,
@@ -24,7 +24,7 @@ const features = [
     bg: 'bg-orange-50',
     title: '90-Day Warranty',
     description:
-      'We stand behind every repair with a 90-day parts and labor warranty. If it breaks again, we fix it free.',
+      'Every repair comes with a 90-day parts and labor warranty.',
   },
   {
     icon: ThumbsUp,
@@ -32,7 +32,7 @@ const features = [
     bg: 'bg-blue-50',
     title: 'Upfront Pricing',
     description:
-      'No hidden fees. No surprise charges. You\'ll know exactly what your repair costs before we start any work.',
+      'No hidden fees. No surprise charges. You\'ll know exactly what your repair costs before any work starts.',
   },
   {
     icon: Wrench,
@@ -40,13 +40,13 @@ const features = [
     bg: 'bg-orange-50',
     title: 'All Major Brands',
     description:
-      'We install and repair Rheem, Bradford White, A.O. Smith, Rinnai, Navien, State and virtually every brand on the market.',
+      'Our partner plumbers work on Rheem, Bradford White, A.O. Smith, Rinnai, Navien, State and virtually every brand on the market.',
   },
   {
     icon: MapPin,
     color: 'text-brand-blue',
     bg: 'bg-blue-50',
-    title: 'Local & Trusted',
+    title: 'Local Help',
     description:
       'We focus on {place} and the neighborhoods around it, so you get help close to home.',
   },
@@ -66,12 +66,12 @@ export default function WhatWeDo() {
             Why Choose Us
           </span>
           <h2 className="section-heading">
-            {city ? `${city.name}'s Trusted` : 'Your Trusted'}
+            {city ? `${city.name}'s Link to a` : 'Your Link to a'}
             <br />
-            <span className="text-orange-500">Water Heater Team</span>
+            <span className="text-orange-500">Licensed Local Plumber</span>
           </h2>
           <p className="section-subheading">
-            We've built our reputation one water heater at a time. Here's what sets us apart from the competition.
+            We connect you with licensed local plumbers for water heater repair and replacement. Here's what you can expect.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export default function WhatWeDo() {
                 Ready to Get Your Hot Water Back?
               </h3>
               <p className="text-slate-300 mb-6">
-                Don't let a failing water heater disrupt your day. Our technicians are standing by and ready to help.
+                Don't let a failing water heater disrupt your day. We connect you with licensed local plumbers.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
@@ -121,7 +121,7 @@ export default function WhatWeDo() {
             <div className="relative hidden md:block min-h-[260px]">
               <img
                 src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80"
-                alt="Water heater technician at work"
+                alt="Water heater being serviced"
                 className="absolute inset-0 w-full h-full object-cover opacity-70"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#1B3A6B] to-transparent" />

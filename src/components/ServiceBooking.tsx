@@ -123,7 +123,7 @@ export default function ServiceBooking() {
             <strong>{form.serviceType}</strong>.
           </p>
           <p className="text-slate-500 mb-8">
-            A technician will call you at <strong>{form.phone}</strong> within the next hour to confirm your appointment.
+            We will call you at <strong>{form.phone}</strong> within the next hour to confirm your appointment.
           </p>
           <div className="bg-slate-50 rounded-xl p-6 text-left mb-8 border border-slate-200">
             <h3 className="font-bold text-slate-700 mb-3 text-sm uppercase tracking-wide">Booking Summary</h3>
@@ -170,7 +170,7 @@ export default function ServiceBooking() {
               <span className="text-orange-500">Water Heater Service</span>
             </h2>
             <p className="text-slate-600 mb-8 leading-relaxed">
-              Fill out the form and we'll have a certified technician at your door as soon as today.
+              Fill out the form and we'll connect you with a licensed local plumber, as soon as today.
               We'll call to confirm your appointment within 1 hour.
             </p>
 
@@ -180,7 +180,7 @@ export default function ServiceBooking() {
                 { step: '01', title: 'Submit the form', desc: 'Tell us about your water heater and preferred time.' },
                 { step: '02', title: 'We call to confirm', desc: 'Expect a call within 1 hour to confirm the booking.' },
                 { step: '03', title: 'Tech arrives', desc: 'Your tech arrives on time, diagnoses, and quotes the job.' },
-                { step: '04', title: 'Hot water restored!', desc: 'We get it done right with a 90-day warranty on all work.' },
+                { step: '04', title: 'Hot water restored!', desc: 'The work comes with a 90-day warranty.' },
               ].map(({ step, title, desc }) => (
                 <div key={step} className="flex gap-4">
                   <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-black">

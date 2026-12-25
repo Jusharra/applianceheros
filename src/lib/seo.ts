@@ -29,7 +29,7 @@ function businessSchema(site: SiteContext) {
   const { city } = site
   return {
     '@context': 'https://schema.org',
-    '@type': 'Plumber',
+    '@type': 'LocalBusiness',
     name: city ? `${BRAND} ${site.place}` : BRAND,
     url: `${SITE_URL}${site.base}`,
     image: `${SITE_URL}/main-logo.jpg`,
@@ -137,7 +137,7 @@ export function getSeo(pathname: string): Seo {
           name: `${service.name} in ${place}`,
           description: fillCopy(service.metaDescription, site),
           areaServed: city ? place : cities.map((c) => `${c.name}, ${c.state}`),
-          provider: { '@type': 'Plumber', name: city ? `${BRAND} ${place}` : BRAND, url: `${SITE_URL}${base}` },
+          provider: { '@type': 'LocalBusiness', name: city ? `${BRAND} ${place}` : BRAND, url: `${SITE_URL}${base}` },
         },
         breadcrumbSchema([...home, [service.name, path]]),
         faqSchema(faqs),
@@ -149,7 +149,7 @@ export function getSeo(pathname: string): Seo {
   const pages: Record<string, [string, string, string]> = {
     services: ['Services', `Water Heater Services in ${place} | ${BRAND}`, `Compare water heater repair, replacement, installation, maintenance and emergency service in ${place}. See starting prices and book online.`],
     locations: ['Service Areas', `Water Heater Service Areas Near ${place} | ${BRAND}`, `See where we cover around ${place}, including ${city?.areas.slice(-3).join(', ')}. Water heater repair and replacement near you.`],
-    about: ['About', `About ${BRAND} in ${place}`, `How ${BRAND} handles water heater repair and replacement in ${place}: upfront pricing, licensed and insured pros, and a 90-day warranty.`],
+    about: ['About', `About ${BRAND} in ${place}`, `How ${BRAND} handles water heater repair and replacement in ${place}: upfront pricing, licensed local plumbers, and a 90-day warranty.`],
     contact: ['Contact', `Book Water Heater Service in ${place} | ${BRAND}`, `Book water heater repair, replacement or installation in ${place}. Send your details online and get a call back to confirm your appointment.`],
   }
   const page = city && parts.length === 2 ? pages[parts[1]] : undefined

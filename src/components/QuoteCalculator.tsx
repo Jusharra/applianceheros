@@ -84,11 +84,11 @@ export default function QuoteCalculator() {
             <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
               Know Your Water Heater Cost
               <br />
-              <span className="text-orange-400">Before We Arrive</span>
+              <span className="text-orange-400">Before Anyone Arrives</span>
             </h2>
             <p className="text-slate-300 text-base leading-relaxed mb-8">
               No guesswork. No surprises. Use our calculator to get an instant estimate in seconds.
-              Our technician will confirm the final price before starting any work.
+              Your plumber will confirm the final price before starting any work.
             </p>
 
             {/* Trust points */}
@@ -96,7 +96,7 @@ export default function QuoteCalculator() {
               {[
                 'Estimates include parts and labor',
                 'Final price confirmed before work begins',
-                'No charge if we can\'t fix it',
+                'No charge if it can\'t be fixed',
                 '90-day warranty on all work',
               ].map((point) => (
                 <div key={point} className="flex items-center gap-3">
