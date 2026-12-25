@@ -105,7 +105,7 @@ export function getSeo(pathname: string): Seo {
   if (path === '/') {
     return {
       title: `${BRAND} | Water Heater Repair & Replacement`,
-      description: 'Water heater repair, replacement, installation and maintenance in Savannah GA, Fargo ND and Columbia SC. Same-day service, upfront pricing, 90-day warranty.',
+      description: 'Water heater repair, replacement, installation and maintenance in Springfield MO, Topeka KS and Columbia MO. Same-day service, upfront pricing, 90-day warranty.',
       canonical,
       schema: [businessSchema(site)],
       found: true,

@@ -4,3 +4,20 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Cities we no longer serve. Send old links to the home page city list.
+
+[[redirects]]
+  from = "/savannah-ga/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/fargo-nd/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/columbia-sc/*"
+  to = "/"
+  status = 301
