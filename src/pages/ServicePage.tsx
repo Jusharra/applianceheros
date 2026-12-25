@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { Phone, Calendar, CheckCircle, AlertTriangle, Users, DollarSign, ArrowRight, Droplets } from 'lucide-react'
+import { Phone, Calendar, CheckCircle, AlertTriangle, Users, Star, ArrowRight, Droplets } from 'lucide-react'
 import { getServiceBySlug, services } from '../data/services'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -77,7 +77,7 @@ export default function ServicePage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            {['Same-Day Service Available', 'Upfront Pricing', '90-Day Warranty', 'Licensed Local Plumbers'].map((badge) => (
+            {['Same-Day Service Available', 'Upfront Pricing', '90-Day Warranty', 'We connect you with licensed local plumbers'].map((badge) => (
               <span key={badge} className="flex items-center gap-1.5 text-sm text-slate-300 bg-white/10 px-3 py-1.5 rounded-full">
                 <CheckCircle className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
                 {badge}
@@ -262,7 +262,7 @@ export default function ServicePage() {
           {/* Trust strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {[
-              { icon: DollarSign, label: 'Upfront Pricing', sub: 'Agreed before work starts' },
+              { icon: Star, label: '4.9★ Average Rating', sub: 'Hundreds of happy customers' },
               { icon: CheckCircle, label: '90-Day Warranty', sub: 'Parts and labor guaranteed' },
               { icon: Users, label: 'Licensed Local Plumbers', sub: 'We connect you with them' },
               { icon: Phone, label: '7 Days a Week', sub: 'We answer when you call' },

@@ -43,7 +43,7 @@ export const services: ServiceData[] = [
     tagline: 'New tank or tankless water heater — installed right the first time, gas or electric.',
     photo: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80',
     metaTitle: 'Water Heater Installation in {place} | Appliance Hero\'s',
-    metaDescription: 'Tank & tankless water heater installation in {place}. Gas or electric, code-compliant, licensed local plumbers. Book online today.',
+    metaDescription: 'Tank & tankless water heater installation in {place}. Gas or electric, code-compliant, we connect you with licensed local plumbers. Book online today.',
     startingAt: 999,
     issuesLabel: 'Installation Options',
     issuesHeading: 'Water Heater Installation Options We Offer',
@@ -95,7 +95,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We connect you with licensed local plumbers who install tank and tankless water heaters for homeowners, property managers, and contractors across {areas}.',
+      body: 'We install tank and tankless water heaters for homeowners, property managers, and contractors across {areas}.',
       audience: [
         'Homeowners replacing an aging or failed water heater',
         'Anyone upgrading from a tank to a space-saving tankless unit',
@@ -105,12 +105,12 @@ export const services: ServiceData[] = [
     },
     results: {
       heading: 'What You Get When You Call Us',
-      body: 'A licensed local plumber sizes, permits, and installs your new water heater — so it\'s safe, efficient, and covered under warranty.',
+      body: 'We size, permit, and install your new water heater correctly the first time — so it\'s safe, efficient, and covered under warranty.',
       outcomes: [
         'Free on-site assessment to size the right unit for your household',
         'Licensed, code-compliant installation with permit handling',
         'Old water heater removal and haul-away included',
-        'Full system test — temperature, pressure, and leak check before the job is done',
+        'Full system test — temperature, pressure, and leak check before we leave',
         'Manufacturer warranty registration so you\'re covered from day one',
       ],
     },
@@ -118,7 +118,7 @@ export const services: ServiceData[] = [
   {
     slug: 'water-heater-repair',
     name: 'Water Heater Repair',
-    tagline: 'No hot water? Leaking? Get fast help from a licensed local plumber for tank & tankless units.',
+    tagline: 'No hot water? Leaking? We diagnose and fix tank & tankless water heaters fast.',
     photo: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1920&q=80',
     metaTitle: 'Water Heater Repair in {place} | Appliance Hero\'s',
     metaDescription: 'Fast water heater repair in {place}. No hot water, leaks, pilot light issues — same-day service. Book online today.',
@@ -144,7 +144,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We connect you with licensed local plumbers who repair tank and tankless water heaters for households and property owners across {areas}.',
+      body: 'We repair tank and tankless water heaters for households and property owners across {areas}.',
       audience: [
         'Homeowners with no hot water and a house full of people waiting',
         'Anyone noticing a leak, puddle, or rust around their water heater',
@@ -154,11 +154,11 @@ export const services: ServiceData[] = [
     },
     results: {
       heading: 'What You Get When You Call Us',
-      body: 'A licensed local plumber finds the real problem and gets your hot water back, without pushing you toward a replacement you don\'t need.',
+      body: 'We\'ll diagnose the real problem the first time and get your hot water back — without pushing you toward a replacement you don\'t need.',
       outcomes: [
         'Same-day or next-day diagnosis in most cases',
         'Repair of thermocouples, heating elements, gas valves, and more',
-        'Honest advice on repair vs. replace — no upselling',
+        'Honest advice on repair vs. replace — we won\'t upsell you',
         'Upfront pricing before any work begins',
         '90-day parts and labor warranty on every repair',
       ],
@@ -222,7 +222,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We connect you with licensed local plumbers who replace aging tank and tankless water heaters for homeowners and property managers across {areas} — before they fail, not just after.',
+      body: 'We replace aging tank and tankless water heaters for homeowners and property managers across {areas} — before they fail, not just after.',
       audience: [
         'Homeowners with a water heater 10+ years old that\'s still limping along',
         'Anyone who\'s paid for multiple repairs in the past year',
@@ -250,7 +250,7 @@ export const services: ServiceData[] = [
     metaTitle: 'Water Heater Maintenance in {place} | Appliance Hero\'s',
     metaDescription: 'Professional water heater maintenance for homes, rentals & commercial properties in {place}. Residential $120 flat. Book online today.',
     startingAt: 89,
-    trialOffer: 'Not sure if our maintenance program is right for your properties? Try it on 1 to 5 units at no obligation — see the results firsthand before committing to a full program.',
+    trialOffer: 'Not sure if our maintenance program is right for your properties? Let us service 1 to 5 units at no obligation — see the results firsthand before committing to a full program.',
     issuesHeading: 'What Our Maintenance Visit Covers',
     pricingTiers: [
       {
@@ -352,7 +352,7 @@ export const services: ServiceData[] = [
     },
     whoItsFor: {
       heading: 'Who We Help',
-      body: 'We connect you with licensed local plumbers for same-day emergency water heater replacement, for homeowners, property managers, and businesses across {areas}.',
+      body: 'We provide same-day emergency water heater replacement for homeowners, property managers, and businesses across {areas}.',
       audience: [
         'Homeowners with an actively leaking or ruptured water heater',
         'Property managers with a tenant emergency that can\'t wait',
@@ -362,11 +362,11 @@ export const services: ServiceData[] = [
     },
     results: {
       heading: 'What You Get When You Call Us',
-      body: 'A licensed local plumber installs a right-sized replacement unit the same day in most cases — so you\'re not living without hot water any longer than necessary.',
+      body: 'We get a right-sized replacement unit installed the same day in most cases — so you\'re not living without hot water any longer than necessary.',
       outcomes: [
         'Same-day emergency replacement in most cases — call before noon',
         'Immediate water shutoff guidance to limit damage while we\'re on the way',
-        'A replacement unit sized for your home',
+        'Right-sized replacement units stocked on our trucks',
         'Written documentation for insurance or property management records',
         '90-day parts and labor warranty on the new installation',
       ],

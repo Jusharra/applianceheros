@@ -29,7 +29,7 @@ function businessSchema(site: SiteContext) {
   const { city } = site
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'Plumber',
     name: city ? `${BRAND} ${site.place}` : BRAND,
     url: `${SITE_URL}${site.base}`,
     image: `${SITE_URL}/main-logo.jpg`,
@@ -137,7 +137,7 @@ export function getSeo(pathname: string): Seo {
           name: `${service.name} in ${place}`,
           description: fillCopy(service.metaDescription, site),
           areaServed: city ? place : cities.map((c) => `${c.name}, ${c.state}`),
-          provider: { '@type': 'LocalBusiness', name: city ? `${BRAND} ${place}` : BRAND, url: `${SITE_URL}${base}` },
+          provider: { '@type': 'Plumber', name: city ? `${BRAND} ${place}` : BRAND, url: `${SITE_URL}${base}` },
         },
         breadcrumbSchema([...home, [service.name, path]]),
         faqSchema(faqs),
