@@ -77,7 +77,7 @@ export default function ServicePage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            {['Same-Day Service Available', 'Upfront Pricing', '90-Day Warranty', 'Licensed & Insured'].map((badge) => (
+            {['Same-Day Service Available', 'Upfront Pricing', '90-Day Warranty', 'We connect you with licensed local plumbers'].map((badge) => (
               <span key={badge} className="flex items-center gap-1.5 text-sm text-slate-300 bg-white/10 px-3 py-1.5 rounded-full">
                 <CheckCircle className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
                 {badge}
@@ -264,7 +264,7 @@ export default function ServicePage() {
             {[
               { icon: Star, label: '4.9★ Average Rating', sub: 'Hundreds of happy customers' },
               { icon: CheckCircle, label: '90-Day Warranty', sub: 'Parts and labor guaranteed' },
-              { icon: Users, label: 'Licensed & Insured', sub: 'Background-checked techs' },
+              { icon: Users, label: 'Licensed Local Plumbers', sub: 'We connect you with them' },
               { icon: Phone, label: '7 Days a Week', sub: 'We answer when you call' },
             ].map(({ icon: Icon, label, sub }) => (
               <div key={label} className="text-center p-4 rounded-xl border border-slate-200 bg-slate-50">

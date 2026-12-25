@@ -14,9 +14,9 @@ const features = [
     icon: ShieldCheck,
     color: 'text-brand-blue',
     bg: 'bg-blue-50',
-    title: 'Licensed & Insured',
+    title: 'Licensed Local Plumbers',
     description:
-      'Every technician is fully licensed, background-checked, and insured. Your home and family are in safe hands.',
+      'We connect you with licensed local plumbers. Your home and family are in safe hands.',
   },
   {
     icon: Award,

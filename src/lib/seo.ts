@@ -105,7 +105,7 @@ export function getSeo(pathname: string): Seo {
   if (path === '/') {
     return {
       title: `${BRAND} | Water Heater Repair & Replacement`,
-      description: 'Water heater repair, replacement, installation and maintenance in Savannah GA, Fargo ND and Columbia SC. Same-day service, upfront pricing, 90-day warranty.',
+      description: 'Water heater repair, replacement, installation and maintenance in Springfield MO, Topeka KS and Columbia MO. Same-day service, upfront pricing, 90-day warranty.',
       canonical,
       schema: [businessSchema(site)],
       found: true,
@@ -149,7 +149,7 @@ export function getSeo(pathname: string): Seo {
   const pages: Record<string, [string, string, string]> = {
     services: ['Services', `Water Heater Services in ${place} | ${BRAND}`, `Compare water heater repair, replacement, installation, maintenance and emergency service in ${place}. See starting prices and book online.`],
     locations: ['Service Areas', `Water Heater Service Areas Near ${place} | ${BRAND}`, `See where we cover around ${place}, including ${city?.areas.slice(-3).join(', ')}. Water heater repair and replacement near you.`],
-    about: ['About', `About ${BRAND} in ${place}`, `How ${BRAND} handles water heater repair and replacement in ${place}: upfront pricing, licensed and insured pros, and a 90-day warranty.`],
+    about: ['About', `About ${BRAND} in ${place}`, `How ${BRAND} handles water heater repair and replacement in ${place}: upfront pricing, licensed local plumbers, and a 90-day warranty.`],
     contact: ['Contact', `Book Water Heater Service in ${place} | ${BRAND}`, `Book water heater repair, replacement or installation in ${place}. Send your details online and get a call back to confirm your appointment.`],
   }
   const page = city && parts.length === 2 ? pages[parts[1]] : undefined

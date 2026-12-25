@@ -93,7 +93,7 @@ export default function Footer() {
             </div>
             {/* Badges */}
             <div className="flex gap-2 mt-5 flex-wrap">
-              {['Licensed', 'Insured', 'BBB A+'].map((badge) => (
+              {['We connect you with licensed local plumbers', 'BBB A+'].map((badge) => (
                 <span
                   key={badge}
                   className="bg-slate-800 border border-slate-700 text-slate-400 text-xs px-2.5 py-1 rounded-full"

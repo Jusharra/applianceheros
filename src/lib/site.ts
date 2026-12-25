@@ -7,9 +7,9 @@ export const SITE_URL = 'https://centralvalleyapplianceheros.netlify.app'
 
 export interface SiteContext {
   city: City | undefined
-  /** "/" or "/savannah-ga/" */
+  /** "/" or "/springfield-mo/" */
   base: string
-  /** "Savannah, GA" or all three cities */
+  /** "Springfield, MO" or all three cities */
   place: string
   /** Cities or neighborhoods, for "across ..." sentences */
   areaList: string
@@ -29,7 +29,7 @@ export function getSite(pathname: string): SiteContext {
     return {
       city,
       base: '/',
-      place: 'Savannah, Fargo & Columbia',
+      place: 'Springfield, Topeka & Columbia',
       areaList: `${cities.map((c) => c.name).join(', ')} and nearby communities`,
       ...GENERAL_PHONE,
       serviceUrl: (slug) => `/services/${slug}/`,
@@ -40,7 +40,7 @@ export function getSite(pathname: string): SiteContext {
     city,
     base: `/${city.slug}/`,
     place: `${city.name}, ${city.state}`,
-    areaList: `${[city.name, ...nearby].join(', ')} and nearby communities`,
+    areaList: `${[city.name, ...nearby].join(', ')} and nearby neighborhoods`,
     phoneDisplay: city.phoneDisplay,
     phoneTel: city.phoneTel,
     serviceUrl: (slug) => `/${city.slug}/${slug}/`,

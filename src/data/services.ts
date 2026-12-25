@@ -43,7 +43,7 @@ export const services: ServiceData[] = [
     tagline: 'New tank or tankless water heater — installed right the first time, gas or electric.',
     photo: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80',
     metaTitle: 'Water Heater Installation in {place} | Appliance Hero\'s',
-    metaDescription: 'Tank & tankless water heater installation in {place}. Gas or electric, code-compliant, licensed & insured. Book online today.',
+    metaDescription: 'Tank & tankless water heater installation in {place}. Gas or electric, code-compliant, we connect you with licensed local plumbers. Book online today.',
     startingAt: 999,
     issuesLabel: 'Installation Options',
     issuesHeading: 'Water Heater Installation Options We Offer',

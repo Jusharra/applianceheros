@@ -3,7 +3,7 @@ import { useSectionNav, useSite } from '@/lib/site'
 
 const trustBadges = [
   { icon: Clock, text: 'Same-Day Service' },
-  { icon: Shield, text: 'Licensed & Insured' },
+  { icon: Shield, text: 'We connect you with licensed local plumbers' },
   { icon: Star, text: '5-Star Rated' },
 ]
 
